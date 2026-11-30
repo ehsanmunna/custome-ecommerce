@@ -80,6 +80,7 @@ const roleCases: RoleCase[] = [
     allowedRoutes: [
       'dashboard',
       'customers',
+      'customers/:customerId',
       'products',
       'categories',
       'brands',
@@ -149,6 +150,7 @@ const roleCases: RoleCase[] = [
     allowedRoutes: [
       'dashboard',
       'customers',
+      'customers/:customerId',
       'products',
       'categories',
       'brands',
@@ -250,7 +252,7 @@ const roleCases: RoleCase[] = [
   {
     name: 'support',
     granted: supportPermissions,
-    allowedRoutes: ['dashboard', 'customers', 'orders', 'orders/:orderId', 'profile'],
+    allowedRoutes: ['dashboard', 'customers', 'customers/:customerId', 'orders', 'orders/:orderId', 'profile'],
     menuIds: ['dashboard', 'orders', 'customers'],
     widgets: ['newCustomers', 'recentOrders', 'orderStatus'],
     media: false,
@@ -261,6 +263,7 @@ const roleCases: RoleCase[] = [
     allowedRoutes: [
       'dashboard',
       'customers',
+      'customers/:customerId',
       'media',
       'orders',
       'orders/:orderId',

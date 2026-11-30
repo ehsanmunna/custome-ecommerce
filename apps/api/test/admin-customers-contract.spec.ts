@@ -55,8 +55,8 @@ describe('admin customer support contract', () => {
     expect(
       Object.keys(document.paths['/admin/customers/{customerId}']).filter(isHttpMethod),
     ).toEqual(['get']);
-    expect(document['x-implemented-operations']).not.toContain('GET /admin/customers');
-    expect(document['x-implemented-operations']).not.toContain('GET /admin/customers/{customerId}');
+    expect(document['x-implemented-operations']).toContain('GET /admin/customers');
+    expect(document['x-implemented-operations']).toContain('GET /admin/customers/{customerId}');
   });
 
   it('limits customer support schemas to customer data and excludes authentication secrets', () => {

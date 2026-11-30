@@ -80,6 +80,12 @@ export const routes: Routes = [
         canActivate: [permissionGuard],
         loadComponent: () => import('./customers/customers.component').then(m => m.CustomersComponent),
       },
+      {
+        path: 'customers/:customerId',
+        data: permissionRequirementAll(P.customers.read),
+        canActivate: [permissionGuard],
+        loadComponent: () => import('./customers/customer-detail.component').then(m => m.CustomerDetailComponent),
+      },
       { path: 'products', component: ProductListComponent, data: permissionRequirementAll(P.catalog.products.read), canActivate: [permissionGuard] },
       { path: 'categories', component: CategoryListComponent, data: permissionRequirementAll(P.catalog.categories.read), canActivate: [permissionGuard] },
       { path: 'brands', component: BrandListComponent, data: permissionRequirementAll(P.catalog.brands.read), canActivate: [permissionGuard] },

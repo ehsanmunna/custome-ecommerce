@@ -12,6 +12,8 @@ export type AdminOrderPage =
   paths['/admin/orders']['get']['responses'][200]['content']['application/json'];
 export type AdminCustomerPage =
   paths['/admin/customers']['get']['responses'][200]['content']['application/json'];
+export type AdminCustomerDetail =
+  paths['/admin/customers/{customerId}']['get']['responses'][200]['content']['application/json'];
 export type InventoryPage =
   paths['/admin/inventory']['get']['responses'][200]['content']['application/json'];
 export type ProductPage =
@@ -60,6 +62,12 @@ export class AdminApiService {
     return this.http.get<AdminCustomerPage>(this.url('/admin/customers'), {
       params: this.toParams(query),
     });
+  }
+
+  getCustomer(customerId: string): Observable<AdminCustomerDetail> {
+    return this.http.get<AdminCustomerDetail>(
+      this.url(`/admin/customers/${encodeURIComponent(customerId)}`),
+    );
   }
 
   getInventory(query: InventoryQuery = {}): Observable<InventoryPage> {
