@@ -24,15 +24,15 @@ export interface OrdersAsyncState {
   imports: [DataTableComponent, TranslocoPipe],
   template: `
     <div
-      class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm"
+      
     >
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="mt-0 text-lg font-semibold text-[var(--color-text)]">
+      <div >
+        <h3 >
           {{ 'dashboard.recentOrders' | transloco }}
         </h3>
         <a
           routerLink="/orders"
-          class="text-sm text-[var(--color-primary)] hover:underline no-underline"
+          
         >
           {{ 'dashboard.viewAllOrders' | transloco }}
         </a>

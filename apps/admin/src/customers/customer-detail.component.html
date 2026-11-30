@@ -1,4 +1,4 @@
-<div class="page mx-auto max-w-[1200px] p-4">
+<div class="page">
   <app-page-header
     title="Customer details"
     [breadcrumbs]="[
@@ -11,15 +11,15 @@
   </app-page-header>
 
   @if (loading()) {
-    <div class="card p-4 muted">Loading customer...</div>
+    <div class="card muted">Loading customer...</div>
   } @else if (notFound()) {
-    <div class="card p-4 muted">Customer not found.</div>
+    <div class="card muted">Customer not found.</div>
   } @else if (error()) {
-    <div class="card p-4 error-text">{{ error() }}</div>
+    <div class="card error-text">{{ error() }}</div>
   } @else if (customer(); as customer) {
-    <section class="card mb-4 p-4">
-      <h2 class="mt-0">{{ customerName(customer) }}</h2>
-      <dl class="grid grid-cols-1 gap-3 md:grid-cols-2">
+    <section class="card">
+      <h2 >{{ customerName(customer) }}</h2>
+      <dl >
         <div><dt class="muted">Email</dt><dd>{{ customer.email || '-' }}</dd></div>
         <div><dt class="muted">Phone</dt><dd>{{ customer.phone || '-' }}</dd></div>
         <div><dt class="muted">Status</dt><dd>{{ customer.status }}</dd></div>
@@ -27,14 +27,14 @@
       </dl>
     </section>
 
-    <section class="card mb-4 p-4">
+    <section class="card">
       <h2>Addresses</h2>
       @if (customer.addresses.length === 0) {
         <p class="muted">No addresses.</p>
       } @else {
-        <div class="grid gap-3 md:grid-cols-2">
+        <div >
           @for (address of customer.addresses; track address.id) {
-            <article class="card p-3">
+            <article class="card">
               @if (address.label) {
                 <p><strong>{{ address.label }}</strong></p>
               }
@@ -55,12 +55,12 @@
       }
     </section>
 
-    <section class="card p-4">
+    <section class="card">
       <h2>Recent orders</h2>
       @if (customer.orders.length === 0) {
         <p class="muted">No recent orders.</p>
       } @else {
-        <table class="table w-full">
+        <table class="table">
           <thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Created</th></tr></thead>
           <tbody>
             @for (order of customer.orders; track order.id) {

@@ -20,7 +20,6 @@ import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../auth/auth.service';
 import { ADMIN_AUTH_CONFIG } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
@@ -61,7 +60,7 @@ export interface AdminRole {
 @Component({
   selector: 'app-admin-user-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, ButtonModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   template: `
     <div class="modal-overlay" (click)="onBackdropClick($event)">
       <div class="modal" role="dialog" aria-modal="true">
@@ -116,20 +115,11 @@ export interface AdminRole {
               </div>
             }
           </div>
-          <div class="modal-footer justify-end">
-            <p-button
-              type="button"
-              label="Cancel"
-              severity="secondary"
-              [text]="true"
-              (onClick)="onCancel()"
-            ></p-button>
-            <p-button
-              type="submit"
-              [label]="mode === 'create' ? 'Create' : 'Save'"
-              severity="primary"
-              [disabled]="form.invalid || saving"
-            ></p-button>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-link" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">
+              {{ mode === 'create' ? 'Create' : 'Save' }}
+            </button>
           </div>
         </form>
       </div>
@@ -282,68 +272,61 @@ export class AdminUserFormComponent implements OnInit {
 @Component({
   selector: 'app-admin-users-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, AdminUserFormComponent, TranslocoPipe, RouterLink, ButtonModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, AdminUserFormComponent, TranslocoPipe, RouterLink],
   template: `
-    <div class="mx-auto max-w-[1200px] p-4">
-      <nav class="mb-4 text-sm text-[var(--color-text-muted)]">
-        <a routerLink="/" class="text-[var(--color-primary)] underline">Dashboard</a> &gt; Users
+    <div class="page">
+      <nav >
+        <a routerLink="/" >Dashboard</a> &gt; Users
       </nav>
 
-      <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">
+      <h1 >
         {{ 'menu.users' | transloco }}
       </h1>
 
-      <div class="flex items-center gap-2 mb-4">
+      <div class="list-toolbar">
         @if (auth.hasPermission(permissions.users.create)) {
-          <p-button
-            label="Add administrator"
-            severity="primary"
-            [disabled]="creating() || updating() || saving()"
-            (onClick)="openCreateModal()"
-          ></p-button>
+          <button type="button" class="btn btn-primary" [disabled]="creating() || updating() || saving()" (click)="openCreateModal()">Add administrator</button>
         }
       </div>
 
       @if (error()) {
-        <div class="mb-4 p-3 rounded border border-[var(--color-danger)] bg-[var(--color-danger-light)] text-[var(--color-danger)] text-sm">
+        <div >
           {{ error() }}
         </div>
       }
 
-      <table class="w-full border-collapse mb-6">
+      <table >
         <thead>
-          <tr class="border-b border-[var(--color-border)] text-[var(--color-text-muted)] text-sm">
-            <th class="text-left pb-2">Email</th>
-            <th class="text-left pb-2">Display name</th>
-            <th class="text-left pb-2">Role</th>
-            <th class="text-left pb-2">Scope</th>
-            <th class="text-left pb-2">Status</th>
-            <th class="text-left pb-2">Actions</th>
+          <tr >
+            <th >Email</th>
+            <th >Display name</th>
+            <th >Role</th>
+            <th >Scope</th>
+            <th >Status</th>
+            <th >Actions</th>
           </tr>
         </thead>
         <tbody>
           @for (user of users(); track user.id) {
-            <tr class="border-b border-[var(--color-border)]">
-              <td class="py-3 text-[var(--color-text)]">{{ user.email }}</td>
-              <td class="py-3 text-[var(--color-text)]">{{ user.displayName }}</td>
-              <td class="py-3 text-[var(--color-text)]">{{ user.role.name }}</td>
-              <td class="py-3 text-[var(--color-text-muted)] text-xs">{{ user.role.scope }}</td>
-              <td class="py-3">
+            <tr >
+              <td >{{ user.email }}</td>
+              <td >{{ user.displayName }}</td>
+              <td >{{ user.role.name }}</td>
+              <td >{{ user.role.scope }}</td>
+              <td >
                 <span
-                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-medium"
-                  [class.bg-[var(--color-success-light)]]="user.status === 'active'"
-                  [class.text-[var(--color-success)]]="user.status === 'active'"
-                  [class.bg-[var(--color-danger-light)]]="user.status === 'disabled'"
-                  [class.text-[var(--color-danger)]]="user.status === 'disabled'"
+                  
+                  [class.status-active]="user.status === 'active'"
+                  [class.status-disabled]="user.status === 'disabled'"
                 >
                   {{ user.status }}
                 </span>
               </td>
-              <td class="py-3 text-left">
+              <td >
                 @if (auth.hasPermission(permissions.users.update)) {
                   <button
                     type="button"
-                    class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+                    class="btn btn-primary"
                     (click)="openEditModal(user)"
                     [disabled]="creating() || updating() || saving()"
                   >
@@ -354,7 +337,7 @@ export class AdminUserFormComponent implements OnInit {
                   @if (auth.hasPermission(permissions.users.disable) && !isSelf(user)) {
                     <button
                       type="button"
-                      class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-danger)] text-[var(--color-danger-foreground)]"
+                      class="btn btn-danger"
                       (click)="toggleStatus(user)"
                       [disabled]="creating() || updating() || saving()"
                     >
@@ -365,7 +348,7 @@ export class AdminUserFormComponent implements OnInit {
                   @if (auth.hasPermission(permissions.users.update)) {
                     <button
                       type="button"
-                      class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-danger)] text-[var(--color-danger-foreground)]"
+                      class="btn btn-primary"
                       (click)="toggleStatus(user)"
                       [disabled]="creating() || updating() || saving()"
                     >
@@ -377,7 +360,7 @@ export class AdminUserFormComponent implements OnInit {
             </tr>
           } @empty {
             <tr>
-              <td class="py-4 text-[var(--color-text-muted)] text-center" colspan="6">
+              <td  colspan="6">
                 No administrators found.
               </td>
             </tr>
@@ -386,9 +369,9 @@ export class AdminUserFormComponent implements OnInit {
       </table>
 
       @if (meta().total > 0) {
-        <div class="flex items-center justify-between text-sm text-[var(--color-text-muted)]">
+        <div >
           <span>Showing {{ showingFrom() }} to {{ showingTo() }} of {{ meta().total }} administrators</span>
-          <div class="flex gap-1">
+          <div >
             <button
               type="button"
               class="btn btn-sm btn-outline"

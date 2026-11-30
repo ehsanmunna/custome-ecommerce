@@ -38,7 +38,7 @@ export function isMenuEntryActive(entry: AdminMenuItem, currentUrl: string): boo
               [attr.aria-current]="isActive(entry) ? 'page' : null"
               (click)="onNavigate()"
             >
-              <i [class]="entry.icon" aria-hidden="true"></i>
+              <span class="menu-icon" aria-hidden="true"></span>
               <span class="menu-label">{{ entry.labelKey | transloco }}</span>
             </a>
 
@@ -53,7 +53,7 @@ export function isMenuEntryActive(entry: AdminMenuItem, currentUrl: string): boo
                       [attr.aria-current]="isActive(child) ? 'page' : null"
                       (click)="onNavigate()"
                     >
-                      <i [class]="child.icon" aria-hidden="true"></i>
+                      <span class="menu-icon" aria-hidden="true"></span>
                       <span class="menu-label">{{ child.labelKey | transloco }}</span>
                     </a>
                   </li>
@@ -89,7 +89,7 @@ export function isMenuEntryActive(entry: AdminMenuItem, currentUrl: string): boo
       width: 100%;
       padding: 0.65rem 0.75rem;
       border-radius: 0.5rem;
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 500;
@@ -97,22 +97,22 @@ export function isMenuEntryActive(entry: AdminMenuItem, currentUrl: string): boo
     }
 
     .menu-link:hover {
-      background: var(--p-surface-100);
-      color: var(--p-text-color);
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
     }
 
     .menu-link-active {
-      background: color-mix(in srgb, var(--p-primary-500) 12%, transparent);
-      color: var(--p-primary-500);
+      background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+      color: var(--color-primary);
       font-weight: 600;
     }
 
     .menu-link-active:hover {
-      background: color-mix(in srgb, var(--p-primary-500) 18%, transparent);
-      color: var(--p-primary-500);
+      background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+      color: var(--color-primary);
     }
 
-    .menu-link .pi {
+    .menu-link .menu-icon {
       width: 1rem;
       font-size: 1rem;
       text-align: center;

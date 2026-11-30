@@ -79,7 +79,7 @@ class RecentOrdersStubComponent {
 @Component({
   selector: 'app-top-products-widget',
   standalone: true,
-  template: `<div class="stub top-products" [attr.data-status]="state?.status"></div>`,
+  template: `<div class="stub" [attr.data-status]="state?.status"></div>`,
 })
 class TopProductsStubComponent {
   @Input() state: StubState | null = null;
@@ -226,9 +226,8 @@ describe('DashboardComponent widget rendering', () => {
     const statGrid = element.querySelector('app-stat-cards-widget .stat-stub');
     expect(hasClasses(statGrid, ['stat-stub'])).toBe(true);
 
-    const widgetGrid = element.querySelector('div.mt-6.grid');
-    expect(hasClasses(widgetGrid, ['mt-6', 'grid', 'grid-cols-1', 'lg:grid-cols-2', 'gap-6'])).toBe(true);
-    expect(hasClasses(found.revenueChart?.parentElement ?? null, ['lg:col-span-2'])).toBe(true);
+    const widgetGrid = element.querySelector('div.dashboard-widgets');
+    expect(hasClasses(widgetGrid, ['dashboard-widgets', 'grid-layout'])).toBe(true);
   });
 
   it('renders order widgets only for orders.read', () => {

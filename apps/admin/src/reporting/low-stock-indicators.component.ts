@@ -29,24 +29,24 @@ export interface InventoryPage {
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div class="p-4 max-w-[1000px] mx-auto">
-      <nav class="mb-4 text-sm text-[var(--color-text-muted)]">
-        <a routerLink="/" class="text-[var(--color-primary)] underline">Dashboard</a> &gt; Low Stock
+    <div class="page">
+      <nav >
+        <a routerLink="/" >Dashboard</a> &gt; Low Stock
       </nav>
 
-      <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">Low Stock Indicators</h1>
+      <h1 >Low Stock Indicators</h1>
 
       @if (!auth.hasPermission(permissions.inventory.read)) {
-        <div class="text-[var(--color-danger)] mb-4">
+        <div >
           You do not have permission to view low-stock indicators.
         </div>
       }
 
       @if (auth.hasPermission(permissions.inventory.read)) {
-        <div class="flex gap-2 mb-4 items-center flex-wrap">
+        <div >
           <button
             (click)="loadLowStock()"
-            class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+            
           >
             Refresh
           </button>
@@ -54,35 +54,35 @@ export interface InventoryPage {
       }
 
       @if (error()) {
-        <div class="text-[var(--color-danger)] mb-4">{{ error() }}</div>
+        <div >{{ error() }}</div>
       }
 
       @if (lowStockItems().length) {
-        <table class="w-full border-collapse mb-4">
+        <table >
           <thead>
             <tr>
               <th
-                class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+                
               >
                 Variant ID
               </th>
               <th
-                class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+                
               >
                 On Hand
               </th>
               <th
-                class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+                
               >
                 Reserved
               </th>
               <th
-                class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+                
               >
                 Available
               </th>
               <th
-                class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+                
               >
                 Low Stock Threshold
               </th>
@@ -91,17 +91,17 @@ export interface InventoryPage {
           <tbody>
             @for (item of lowStockItems(); track item) {
               <tr>
-                <td class="border border-[var(--color-border)] p-2 text-left">
+                <td >
                   {{ item.variantId }}
                 </td>
-                <td class="border border-[var(--color-border)] p-2 text-left">{{ item.onHand }}</td>
-                <td class="border border-[var(--color-border)] p-2 text-left">
+                <td >{{ item.onHand }}</td>
+                <td >
                   {{ item.reserved }}
                 </td>
-                <td class="border border-[var(--color-border)] p-2 text-left">
+                <td >
                   {{ item.available }}
                 </td>
-                <td class="border border-[var(--color-border)] p-2 text-left">
+                <td >
                   {{ item.lowStockThreshold }}
                 </td>
               </tr>
@@ -109,11 +109,11 @@ export interface InventoryPage {
           </tbody>
         </table>
       } @else {
-        <p class="text-[var(--color-text-muted)]">No low-stock variants found.</p>
+        <p >No low-stock variants found.</p>
       }
 
       @if (loading()) {
-        <div class="text-[var(--color-text-muted)]">Loading...</div>
+        <div >Loading...</div>
       }
     </div>
   `,

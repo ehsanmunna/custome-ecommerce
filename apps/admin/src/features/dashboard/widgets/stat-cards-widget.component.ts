@@ -17,12 +17,11 @@ export interface OverviewAsyncState {
   standalone: true,
   imports: [StatCardComponent, TranslocoPipe],
   template: `
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div >
       @if (showOrders()) {
         <app-stat-card
           [value]="ordersValue()"
           [label]="'dashboard.ordersToday' | transloco"
-          [icon]="'pi pi-shopping-cart'"
           [delta]="ordersDelta()"
           [deltaDirection]="ordersDeltaDirection()"
           [status]="orders().status"
@@ -33,7 +32,6 @@ export interface OverviewAsyncState {
         <app-stat-card
           [value]="revenueValue()"
           [label]="'dashboard.revenueToday' | transloco"
-          [icon]="'pi pi-money-bill'"
           [delta]="revenueDelta()"
           [deltaDirection]="revenueDeltaDirection()"
           [status]="revenue().status"
@@ -44,7 +42,6 @@ export interface OverviewAsyncState {
         <app-stat-card
           [value]="newCustomersValue()"
           [label]="'dashboard.newCustomers' | transloco"
-          [icon]="'pi pi-user-plus'"
           [status]="newCustomers().status"
           (retry)="onRetry('newCustomers')"
         />
@@ -53,7 +50,6 @@ export interface OverviewAsyncState {
         <app-stat-card
           [value]="lowStockValue()"
           [label]="'dashboard.lowStockProducts' | transloco"
-          [icon]="'pi pi-exclamation-triangle'"
           [status]="lowStockCount().status"
           (retry)="onRetry('lowStockCount')"
         />

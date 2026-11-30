@@ -20,41 +20,41 @@ export interface AnalyticsOverview {
   standalone: true,
   imports: [FormsModule, RouterLink],
   template: `
-    <div class="p-4 max-w-[1000px] mx-auto">
-      <nav class="mb-4 text-sm text-[var(--color-text-muted)]">
-        <a routerLink="/" class="text-[var(--color-primary)] underline">Dashboard</a> &gt; Sales
+    <div class="page">
+      <nav >
+        <a routerLink="/" >Dashboard</a> &gt; Sales
         Metrics
       </nav>
 
-      <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">Sales Metrics</h1>
+      <h1 >Sales Metrics</h1>
 
       @if (!auth.hasPermission(permissions.analytics.read)) {
-        <div class="text-[var(--color-danger)] mb-4">
+        <div >
           You do not have permission to view sales metrics.
         </div>
       }
 
       @if (auth.hasPermission(permissions.analytics.read)) {
-        <div class="flex gap-2 mb-4 items-center flex-wrap">
-          <label class="flex items-center gap-1">
-            <span class="text-sm font-medium text-[var(--color-text-secondary)]">From</span>
+        <div >
+          <label >
+            <span >From</span>
             <input
               type="datetime-local"
               [(ngModel)]="from"
-              class="w-auto p-2 border border-[var(--color-border)] rounded-md ml-1"
+              
             />
           </label>
-          <label class="flex items-center gap-1">
-            <span class="text-sm font-medium text-[var(--color-text-secondary)]">To</span>
+          <label >
+            <span >To</span>
             <input
               type="datetime-local"
               [(ngModel)]="to"
-              class="w-auto p-2 border border-[var(--color-border)] rounded-md ml-1"
+              
             />
           </label>
           <button
             (click)="loadOverview()"
-            class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+            
           >
             Load
           </button>
@@ -62,34 +62,34 @@ export interface AnalyticsOverview {
       }
 
       @if (error()) {
-        <div class="text-[var(--color-danger)] mb-4">{{ error() }}</div>
+        <div >{{ error() }}</div>
       }
 
       @if (overview(); as overview) {
-        <div class="flex gap-4">
+        <div >
           <div
-            class="border border-[var(--color-border)] rounded-lg p-4 bg-[var(--color-surface-secondary)] flex-1"
+            
           >
-            <div class="text-[var(--color-text-muted)] text-xs font-medium mb-1">Total Orders</div>
-            <div class="text-xl font-semibold text-[var(--color-text)]">
+            <div >Total Orders</div>
+            <div >
               {{ overview.orderCount }}
             </div>
           </div>
           <div
-            class="border border-[var(--color-border)] rounded-lg p-4 bg-[var(--color-surface-secondary)] flex-1"
+            
           >
-            <div class="text-[var(--color-text-muted)] text-xs font-medium mb-1">Revenue</div>
-            <div class="text-xl font-semibold text-[var(--color-text)]">
+            <div >Revenue</div>
+            <div >
               {{ (overview.revenue / 100).toFixed(2) }} BDT
             </div>
           </div>
           <div
-            class="border border-[var(--color-border)] rounded-lg p-4 bg-[var(--color-surface-secondary)] flex-1"
+            
           >
-            <div class="text-[var(--color-text-muted)] text-xs font-medium mb-1">
+            <div >
               Average Order Value
             </div>
-            <div class="text-xl font-semibold text-[var(--color-text)]">
+            <div >
               {{ (overview.averageOrderValue / 100).toFixed(2) }} BDT
             </div>
           </div>
@@ -97,7 +97,7 @@ export interface AnalyticsOverview {
       }
 
       @if (loading()) {
-        <div class="text-[var(--color-text-muted)]">Loading...</div>
+        <div >Loading...</div>
       }
     </div>
   `,

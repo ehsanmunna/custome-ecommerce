@@ -1,11 +1,11 @@
-<div class="page mx-auto max-w-[1200px] p-4">
+<div class="page">
   <app-page-header
     title="Customers"
     [breadcrumbs]="[{ label: 'Dashboard', link: '/dashboard' }, { label: 'Customers' }]"
   />
 
   <app-list-toolbar>
-    <form (ngSubmit)="submitSearch()" class="flex flex-wrap items-center gap-2">
+    <form (ngSubmit)="submitSearch()" >
       <input
         [(ngModel)]="search"
         name="customerSearch"
@@ -23,14 +23,14 @@
   </app-list-toolbar>
 
   @if (loading()) {
-    <div class="card p-4 muted">Loading customers...</div>
+    <div class="card muted">Loading customers...</div>
   } @else if (error()) {
-    <div class="card p-4 error-text">{{ error() }}</div>
+    <div class="card error-text">{{ error() }}</div>
   } @else if (customers().length === 0) {
-    <div class="card p-4 muted">No matching customers.</div>
+    <div class="card muted">No matching customers.</div>
   } @else {
-    <div class="card overflow-x-auto">
-      <table class="table w-full">
+    <div class="card">
+      <table class="table">
         <thead>
           <tr>
             <th>Name</th>
@@ -58,7 +58,7 @@
       </table>
     </div>
 
-    <nav class="mt-4 flex items-center gap-2" aria-label="Customer pagination">
+    <nav  aria-label="Customer pagination">
       <button type="button" class="btn" [disabled]="page <= 1" (click)="changePage(page - 1)">Previous</button>
       <span class="muted">Page {{ page }} of {{ totalPages }}</span>
       <button type="button" class="btn" [disabled]="page >= totalPages" (click)="changePage(page + 1)">Next</button>

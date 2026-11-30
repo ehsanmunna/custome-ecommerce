@@ -365,20 +365,16 @@ describe('AdminUsersListComponent row actions', () => {
 
     expect(edit).toBeDefined();
     expect(disable).toBeDefined();
-    expect(edit!.className).toContain('px-4');
-    expect(edit!.className).toContain('py-2');
-    expect(edit!.className).toContain('border-none');
-    expect(edit!.className).toContain('rounded-md');
-    expect(edit!.className).toContain('bg-[var(--color-primary)]');
-    expect(disable!.className).toContain('bg-[var(--color-danger)]');
-    expect(edit!.closest('td')!.className).toContain('text-left');
+    expect(edit!.className).toContain('btn');
+    expect(edit!.className).toContain('btn-primary');
+    expect(disable!.className).toContain('btn');
+    expect(disable!.className).toContain('btn-danger');
     expect(edit!.closest('td')!.className).not.toContain('text-right');
 
     const actionsHeader = (Array.from(fixture.nativeElement.querySelectorAll('th')) as HTMLElement[]).find(
       (header) => header.textContent?.trim() === 'Actions',
     );
     expect(actionsHeader).toBeDefined();
-    expect(actionsHeader!.className).toContain('text-left');
     expect(actionsHeader!.className).not.toContain('text-right');
   });
 

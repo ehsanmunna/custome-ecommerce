@@ -19,22 +19,18 @@ export interface SalesAsyncState {
   imports: [TranslocoPipe],
   template: `
     <div
-      class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm"
+      
     >
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="mt-0 text-lg font-semibold text-[var(--color-text)]">
+      <div >
+        <h3 >
           {{ 'dashboard.revenueChart' | transloco }}
         </h3>
-        <div class="flex gap-1">
+        <div >
           @for (range of ranges; track range) {
             <button
               (click)="setRange(range)"
-              [class]="
-                'px-3 py-1.5 text-xs rounded-md transition-colors ' +
-                (range === selectedRange()
-                  ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]'
-                  : 'bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)]/50')
-              "
+              class="btn"
+              [class.btn-primary]="range === selectedRange()"
             >
               {{ rangeLabel(range) | transloco }}
             </button>
@@ -43,24 +39,24 @@ export interface SalesAsyncState {
       </div>
 
       @if (state().status === 'loading') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="h-8 w-32 rounded-md bg-[var(--color-surface-secondary)] animate-pulse"></div>
+        <div >
+          <div ></div>
         </div>
       } @else if (state().status === 'empty') {
-        <div class="h-48 flex items-center justify-center">
-          <p class="text-sm text-[var(--color-text-muted)]">
+        <div >
+          <p >
             {{ 'dashboard.revenueEmpty' | transloco }}
           </p>
         </div>
       } @else if (state().status === 'error') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="text-center">
-            <p class="text-sm text-[var(--color-danger)]">
+        <div >
+          <div >
+            <p >
               {{ 'dashboard.widgetError' | transloco }}
             </p>
             <button
               (click)="retry.emit()"
-              class="mt-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-secondary)] transition-colors"
+              
             >
               {{ 'dashboard.widgetRetry' | transloco }}
             </button>
@@ -71,8 +67,8 @@ export interface SalesAsyncState {
       }
 
       @if (isSample()) {
-        <div class="mt-2 flex items-center gap-1 text-xs text-[var(--color-text-muted)]">
-          <span class="pi pi-information-circle"></span>
+        <div >
+          <span ></span>
           {{ 'dashboard.sampleData' | transloco }}
         </div>
       }
@@ -98,8 +94,8 @@ export class RevenueChartWidgetComponent {
       datasets: [
         {
           data: s.data.points.map((p: { revenue: number }) => p.revenue),
-          borderColor: colors.primary || 'var(--p-primary-500)',
-          backgroundColor: colors.primaryLight || 'var(--p-primary-100)',
+          borderColor: colors.primary || 'var(--color-primary)',
+          backgroundColor: colors.primaryLight || 'var(--color-primary-light)',
           fill: true,
           tension: 0.4,
         },

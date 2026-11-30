@@ -1,23 +1,40 @@
-import { inject, Injectable } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { Injectable, signal } from '@angular/core';
+
+export interface AdminNotification {
+  id: number;
+  severity: 'success' | 'error' | 'warn' | 'info';
+  detail: string;
+  life: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
-  private readonly message = inject(MessageService);
+  readonly messages = signal<readonly AdminNotification[]>([]);
+  private nextId = 1;
 
   success(detail: string): void {
-    this.message.add({ severity: 'success', summary: 'Success', detail, life: 3000 });
+    this.add('success', detail, 3000);
   }
 
   error(detail: string): void {
-    this.message.add({ severity: 'error', summary: 'Error', detail, life: 5000 });
+    this.add('error', detail, 5000);
   }
 
   warn(detail: string): void {
-    this.message.add({ severity: 'warn', summary: 'Warning', detail });
+    this.add('warn', detail, 5000);
   }
 
   info(detail: string): void {
-    this.message.add({ severity: 'info', summary: 'Info', detail });
+    this.add('info', detail, 5000);
+  }
+
+  dismiss(id: number): void {
+    this.messages.update((items) => items.filter((item) => item.id !== id));
+  }
+
+  private add(severity: AdminNotification['severity'], detail: string, life: number): void {
+    const notification: AdminNotification = { id: this.nextId++, severity, detail, life };
+    this.messages.update((items) => [...items, notification]);
+    setTimeout(() => this.dismiss(notification.id), life);
   }
 }

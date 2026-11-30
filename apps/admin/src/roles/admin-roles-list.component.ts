@@ -2,7 +2,6 @@ import { Component, Inject, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
-import { ButtonModule } from 'primeng/button';
 import { AuthService } from '../auth/auth.service';
 import { ADMIN_AUTH_CONFIG } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
@@ -32,16 +31,12 @@ type RoleTypeFilter = 'all' | 'system' | 'custom';
 @Component({
   selector: 'app-admin-roles-list',
   standalone: true,
-  imports: [CommonModule, ButtonModule, PageHeaderComponent, ListToolbarComponent, AdminRoleFormComponent],
+  imports: [CommonModule, PageHeaderComponent, ListToolbarComponent, AdminRoleFormComponent],
   template: `
-    <div class="mx-auto max-w-[1200px] p-4">
+    <div class="page">
       <app-page-header title="Roles" [breadcrumbs]="breadcrumbs">
         @if (auth.hasPermission(permissionKeys.roles.create)) {
-          <p-button
-            label="New role"
-            severity="primary"
-            (onClick)="openCreateModal()"
-          ></p-button>
+          <button type="button" class="btn btn-primary" (click)="openCreateModal()">New role</button>
         }
       </app-page-header>
 
@@ -62,45 +57,45 @@ type RoleTypeFilter = 'all' | 'system' | 'custom';
 
       @if (error()) {
         <div
-          class="page-error mb-4 p-3 rounded border border-[var(--color-danger)] bg-[var(--color-danger-light)] text-[var(--color-danger)] text-sm"
+          class="page-error"
         >
           {{ error() }}
         </div>
       }
 
-      <table class="roles-table w-full border-collapse">
+      <table class="roles-table">
         <thead>
-          <tr class="border-b border-[var(--color-border)] text-[var(--color-text-muted)] text-sm">
-            <th class="text-left pb-2">Name</th>
-            <th class="text-left pb-2">Key</th>
-            <th class="text-left pb-2">Scope</th>
-            <th class="text-left pb-2">Type</th>
-            <th class="text-left pb-2">Permissions</th>
-            <th class="text-left pb-2">Actions</th>
+          <tr >
+            <th >Name</th>
+            <th >Key</th>
+            <th >Scope</th>
+            <th >Type</th>
+            <th >Permissions</th>
+            <th >Actions</th>
           </tr>
         </thead>
         <tbody>
           @if (loading()) {
             <tr class="loading-row">
-              <td class="py-4 text-center text-[var(--color-text-muted)]" colspan="6">Loading roles…</td>
+              <td  colspan="6">Loading roles…</td>
             </tr>
           } @else {
             @for (role of filteredRoles(); track role.id) {
-              <tr class="role-row border-b border-[var(--color-border)]">
-                <td class="py-3 text-[var(--color-text)]">{{ role.name }}</td>
-                <td class="py-3 text-[var(--color-text-muted)]">{{ role.key }}</td>
-                <td class="py-3 text-[var(--color-text-muted)] text-xs">{{ role.scope }}</td>
-                <td class="py-3">
+              <tr class="role-row">
+                <td >{{ role.name }}</td>
+                <td >{{ role.key }}</td>
+                <td >{{ role.scope }}</td>
+                <td >
                   <span
-                    class="role-type px-2 py-1 rounded text-xs font-medium"
+                    class="role-type"
                     [class.system]="role.system"
                     [class.custom]="!role.system"
                   >
                     {{ role.system ? 'System' : 'Custom' }}
                   </span>
                 </td>
-                <td class="py-3 text-[var(--color-text)]">{{ role.permissions.length }}</td>
-                <td class="py-3 text-left">
+                <td >{{ role.permissions.length }}</td>
+                <td >
                   @if (auth.hasPermission(permissionKeys.roles.update)) {
                     <button type="button" class="role-edit" (click)="openEditModal(role)">Edit</button>
                   }
@@ -118,7 +113,7 @@ type RoleTypeFilter = 'all' | 'system' | 'custom';
               </tr>
             } @empty {
               <tr>
-                <td class="py-4 text-center text-[var(--color-text-muted)]" colspan="6">
+                <td  colspan="6">
                   No roles found.
                 </td>
               </tr>

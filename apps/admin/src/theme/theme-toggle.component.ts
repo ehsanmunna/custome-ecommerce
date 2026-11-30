@@ -42,39 +42,6 @@ export function loadTheme(): ThemeName {
       }
     </div>
   `,
-  styles: `
-    .theme-toggle {
-      display: flex;
-      gap: 0.25rem;
-      padding: 0.25rem;
-      background: var(--color-surface-secondary);
-      border: 1px solid var(--color-border);
-      border-radius: 0.5rem;
-    }
-    .theme-btn {
-      flex: 1;
-      padding: 0.375rem 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      border: none;
-      border-radius: 0.375rem;
-      background: transparent;
-      color: var(--color-text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .theme-btn:hover {
-      background: var(--color-border);
-      color: var(--color-text);
-    }
-    .theme-btn.active {
-      background: var(--color-primary);
-      color: var(--color-primary-foreground);
-    }
-    .theme-btn.active:hover {
-      background: var(--color-primary);
-    }
-  `,
 })
 export class ThemeToggleComponent implements OnInit {
   currentTheme: ThemeName = 'light';

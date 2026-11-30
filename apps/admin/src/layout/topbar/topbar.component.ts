@@ -29,7 +29,7 @@ import { LayoutService } from '../layout.service';
           [attr.aria-expanded]="layout.isSidebarActive()"
           (click)="layout.toggleMenu()"
         >
-          <i class="pi pi-bars" aria-hidden="true"></i>
+          <span aria-hidden="true">Menu</span>
         </button>
 
         <a routerLink="/dashboard" class="brand" data-testid="admin-brand">
@@ -79,12 +79,7 @@ import { LayoutService } from '../layout.service';
           [attr.aria-pressed]="preferences.preferences().darkMode"
           (click)="preferences.toggleDarkMode()"
         >
-          <i
-            class="pi"
-            [class.pi-moon]="!preferences.preferences().darkMode"
-            [class.pi-sun]="preferences.preferences().darkMode"
-            aria-hidden="true"
-          ></i>
+          <span aria-hidden="true">{{ preferences.preferences().darkMode ? 'Light' : 'Dark' }}</span>
         </button>
 
         <div class="topbar-user" (click)="$event.stopPropagation()">
@@ -106,7 +101,7 @@ import { LayoutService } from '../layout.service';
                 <span class="user-role">{{ roleName }}</span>
               }
             </span>
-            <i class="pi pi-chevron-down user-chevron" aria-hidden="true"></i>
+            <span class="user-chevron" aria-hidden="true">v</span>
           </button>
 
           @if (userMenuOpen()) {
@@ -122,7 +117,7 @@ import { LayoutService } from '../layout.service';
                 data-testid="profile-link"
                 (click)="closeUserMenu()"
               >
-                <i class="pi pi-user" aria-hidden="true"></i>
+                <span aria-hidden="true">User</span>
                 {{ 'shell.profile' | transloco }}
               </a>
               <button
@@ -132,7 +127,7 @@ import { LayoutService } from '../layout.service';
                 data-testid="sign-out"
                 (click)="signOut()"
               >
-                <i class="pi pi-sign-out" aria-hidden="true"></i>
+                <span aria-hidden="true">Exit</span>
                 {{ 'shell.signOut' | transloco }}
               </button>
             </div>
@@ -157,9 +152,9 @@ import { LayoutService } from '../layout.service';
       gap: 1rem;
       height: 4rem;
       padding-inline: 1rem;
-      border-block-end: 1px solid var(--p-content-border-color);
-      background: var(--p-surface-0);
-      color: var(--p-text-color);
+      border-block-end: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
     }
 
     .topbar-start,
@@ -202,14 +197,14 @@ import { LayoutService } from '../layout.service';
       border: 0;
       border-radius: 0.5rem;
       background: transparent;
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .icon-button:hover {
-      background: var(--p-surface-100);
-      color: var(--p-text-color);
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
     }
 
     .language-switcher {
@@ -217,7 +212,7 @@ import { LayoutService } from '../layout.service';
       align-items: center;
       gap: 0.125rem;
       padding: 0.125rem;
-      border: 1px solid var(--p-content-border-color);
+      border: 1px solid var(--color-border);
       border-radius: 0.5rem;
     }
 
@@ -226,23 +221,23 @@ import { LayoutService } from '../layout.service';
       border: 0;
       border-radius: 0.35rem;
       background: transparent;
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
     }
 
     .language-button:hover {
-      color: var(--p-text-color);
+      color: var(--color-text);
     }
 
     .language-button-active {
-      background: var(--p-primary-500);
-      color: var(--p-primary-contrast-color);
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
     }
 
     .language-button-active:hover {
-      color: var(--p-primary-contrast-color);
+      color: var(--color-primary-foreground);
     }
 
     .topbar-user {
@@ -262,7 +257,7 @@ import { LayoutService } from '../layout.service';
     }
 
     .user-button:hover {
-      background: var(--p-surface-100);
+      background: var(--color-surface-secondary);
     }
 
     .user-avatar {
@@ -272,8 +267,8 @@ import { LayoutService } from '../layout.service';
       width: 2rem;
       height: 2rem;
       border-radius: 50%;
-      background: var(--p-primary-500);
-      color: var(--p-primary-contrast-color);
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
       font-size: 0.8rem;
       font-weight: 600;
     }
@@ -291,12 +286,12 @@ import { LayoutService } from '../layout.service';
     }
 
     .user-role {
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       font-size: 0.6875rem;
     }
 
     .user-chevron {
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       font-size: 0.7rem;
     }
 
@@ -309,21 +304,21 @@ import { LayoutService } from '../layout.service';
       min-width: 14rem;
       flex-direction: column;
       padding: 0.5rem;
-      border: 1px solid var(--p-content-border-color);
+      border: 1px solid var(--color-border);
       border-radius: 0.5rem;
-      background: var(--p-surface-0);
-      box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--p-text-color) 35%, transparent);
+      background: var(--color-surface);
+      box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-text) 35%, transparent);
     }
 
     .user-menu-heading {
       margin: 0;
       padding: 0.5rem 0.6rem;
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       font-size: 0.75rem;
     }
 
     .user-menu-heading strong {
-      color: var(--p-text-color);
+      color: var(--color-text);
       font-weight: 600;
     }
 
@@ -336,7 +331,7 @@ import { LayoutService } from '../layout.service';
       border: 0;
       border-radius: 0.35rem;
       background: transparent;
-      color: var(--p-text-color);
+      color: var(--color-text);
       font-size: 0.8125rem;
       text-align: start;
       text-decoration: none;
@@ -344,7 +339,7 @@ import { LayoutService } from '../layout.service';
     }
 
     .user-menu-item:hover {
-      background: var(--p-surface-100);
+      background: var(--color-surface-secondary);
     }
 
     @media (max-width: 640px) {

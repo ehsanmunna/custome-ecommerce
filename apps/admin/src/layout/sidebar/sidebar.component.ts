@@ -18,7 +18,7 @@ import { MenuComponent } from '../menu/menu.component';
           [attr.aria-label]="'shell.closeMenu' | transloco"
           (click)="layout.closeMenu()"
         >
-          <i class="pi pi-times" aria-hidden="true"></i>
+          <span aria-hidden="true">Menu</span>
         </button>
       </div>
       <app-menu />
@@ -38,8 +38,8 @@ import { MenuComponent } from '../menu/menu.component';
       width: 17rem;
       flex-direction: column;
       overflow-y: auto;
-      border-inline-end: 1px solid var(--p-content-border-color);
-      background: var(--p-surface-0);
+      border-inline-end: 1px solid var(--color-border);
+      background: var(--color-surface);
       transition: transform 0.2s ease;
     }
 
@@ -70,13 +70,13 @@ import { MenuComponent } from '../menu/menu.component';
       border: 0;
       border-radius: 0.5rem;
       background: transparent;
-      color: var(--p-text-muted-color);
+      color: var(--color-text-muted);
       cursor: pointer;
     }
 
     .close-button:hover {
-      background: var(--p-surface-100);
-      color: var(--p-text-color);
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
     }
 
     @media (max-width: 991px) {

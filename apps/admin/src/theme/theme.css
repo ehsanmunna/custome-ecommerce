@@ -1,21 +1,22 @@
 :root {
-  /* Legacy aliases for screens that still use the pre-PrimeNG tokens. */
-  --color-primary: var(--p-primary-500, #2563eb);
-  --color-primary-foreground: var(--p-primary-contrast-color, #ffffff);
-  --color-danger: var(--p-red-500, #ef4444);
-  --color-danger-foreground: var(--p-red-50, #fef2f2);
-  --color-success: var(--p-green-500, #22c55e);
-  --color-success-foreground: var(--p-green-50, #f0fdf4);
-  --color-warning: var(--p-amber-500, #f59e0b);
-  --color-warning-foreground: var(--p-amber-50, #fffbeb);
-  --color-info: var(--p-cyan-500, #06b6d4);
-  --color-info-foreground: var(--p-cyan-50, #ecfeff);
-  --color-surface: var(--p-surface-0, #ffffff);
-  --color-surface-secondary: var(--p-surface-50, #f8fafc);
-  --color-text: var(--p-text-color, #1e293b);
-  --color-text-secondary: var(--p-text-muted-color, #64748b);
-  --color-text-muted: var(--p-text-muted-color, #64748b);
-  --color-border: var(--p-content-border-color, #e2e8f0);
+  --color-primary: #2563eb;
+  --color-primary-light: #dbeafe;
+  --color-primary-foreground: #ffffff;
+  --color-danger: #dc2626;
+  --color-danger-foreground: #ffffff;
+  --color-danger-light: #fee2e2;
+  --color-success: #16a34a;
+  --color-success-foreground: #ffffff;
+  --color-warning: #ca8a04;
+  --color-warning-foreground: #ffffff;
+  --color-info: #0891b2;
+  --color-info-foreground: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
   --shadow-default: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
 
   --spacing-xs: 0.25rem;
@@ -47,4 +48,36 @@ body {
   margin: 0;
   background: var(--color-surface-secondary);
   color: var(--color-text);
+}
+
+html.dark {
+  --color-primary: #3b82f6;
+  --color-primary-light: #1e3a5f;
+  --color-primary-foreground: #ffffff;
+  --color-danger: #ef4444;
+  --color-danger-foreground: #ffffff;
+  --color-danger-light: #7f1d1d;
+  --color-success: #22c55e;
+  --color-success-foreground: #ffffff;
+  --color-warning: #eab308;
+  --color-info: #06b6d4;
+  --color-surface: #0f172a;
+  --color-surface-secondary: #1e293b;
+  --color-text: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --shadow-default: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -1px rgb(0 0 0 / 0.3);
+}
+
+html.client-branded {
+  --color-primary: #7c3aed;
+  --color-primary-light: #ede9fe;
+  --color-primary-foreground: #ffffff;
+  --color-surface: #faf5ff;
+  --color-surface-secondary: #e9d5ff;
+  --color-text: #312e81;
+  --color-text-secondary: #5b21b6;
+  --color-text-muted: #7c3aed;
+  --color-border: #ddd6fe;
 }

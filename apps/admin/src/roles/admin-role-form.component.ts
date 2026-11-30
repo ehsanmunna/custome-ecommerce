@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
 import type { Permission, Role } from './roles.models';
 
 export interface RoleFormValue {
@@ -19,7 +18,7 @@ export interface PermissionGroup {
 @Component({
   selector: 'app-admin-role-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   template: `
     <div class="modal-overlay" (click)="onBackdropClick($event)">
       <div class="modal" role="dialog" aria-modal="true">
@@ -96,13 +95,7 @@ export interface PermissionGroup {
               } @else if (permissionsError) {
                 <div class="permission-error-state">
                   <p class="form-error">{{ permissionsError }}</p>
-                  <p-button
-                    type="button"
-                    label="Retry"
-                    severity="secondary"
-                    [text]="true"
-                    (onClick)="onRetry()"
-                  ></p-button>
+                  <button type="button" class="btn btn-link" (click)="onRetry()">Retry</button>
                 </div>
               } @else {
                 <div class="permission-groups">
@@ -138,19 +131,10 @@ export interface PermissionGroup {
           </div>
 
           <div class="modal-footer">
-            <p-button
-              type="button"
-              label="Cancel"
-              severity="secondary"
-              [text]="true"
-              (onClick)="onCancel()"
-            ></p-button>
-            <p-button
-              type="submit"
-              [label]="isEdit ? 'Save' : 'Create'"
-              severity="primary"
-              [disabled]="form.invalid || selected.size === 0 || saving"
-            ></p-button>
+            <button type="button" class="btn btn-link" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="form.invalid || selected.size === 0 || saving">
+              {{ isEdit ? 'Save' : 'Create' }}
+            </button>
           </div>
         </form>
       </div>

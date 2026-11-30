@@ -22,47 +22,35 @@ import { LowStockWidgetComponent } from './widgets/low-stock-widget.component';
     LowStockWidgetComponent,
   ],
   template: `
-    <div class="mx-auto max-w-[1200px] p-4">
-      <div class="flex items-center justify-between mb-6">
+    <div class="page">
+      <div >
         <div>
-          <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">
+          <h1 >
             {{ 'dashboard.title' | transloco }}
           </h1>
-          <p class="mt-1 text-sm text-[var(--color-text-muted)]">
+          <p >
             {{ 'dashboard.subtitle' | transloco }}
           </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div >
           <button
             (click)="setRange('7')"
-            [class]="
-              'px-3 py-1.5 rounded-md text-sm font-medium transition-colors ' +
-              (range() === '7'
-                ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]'
-                : 'bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)]/50')
-            "
+            class="btn"
+            [class.btn-primary]="range() === '7'"
           >
             {{ 'dashboard.range7' | transloco }}
           </button>
           <button
             (click)="setRange('30')"
-            [class]="
-              'px-3 py-1.5 rounded-md text-sm font-medium transition-colors ' +
-              (range() === '30'
-                ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]'
-                : 'bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)]/50')
-            "
+            class="btn"
+            [class.btn-primary]="range() === '30'"
           >
             {{ 'dashboard.range30' | transloco }}
           </button>
           <button
             (click)="setRange('90')"
-            [class]="
-              'px-3 py-1.5 rounded-md text-sm font-medium transition-colors ' +
-              (range() === '90'
-                ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)]'
-                : 'bg-[var(--color-surface-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)]/50')
-            "
+            class="btn"
+            [class.btn-primary]="range() === '90'"
           >
             {{ 'dashboard.range90' | transloco }}
           </button>
@@ -70,16 +58,16 @@ import { LowStockWidgetComponent } from './widgets/low-stock-widget.component';
       </div>
 
       @if (store.loading()) {
-        <div class="h-64 flex items-center justify-center">
-          <div class="h-8 w-32 rounded-md bg-[var(--color-surface-secondary)] animate-pulse"></div>
+        <div >
+          <div ></div>
         </div>
       } @else if (store.error()) {
-        <div class="h-64 flex items-center justify-center">
-          <div class="text-center">
-            <p class="text-sm text-[var(--color-danger)]">{{ store.error() }}</p>
+        <div >
+          <div >
+            <p >{{ store.error() }}</p>
             <button
               (click)="load()"
-              class="mt-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-secondary)] transition-colors"
+              
             >
               {{ 'dashboard.widgetRetry' | transloco }}
             </button>
@@ -104,9 +92,9 @@ import { LowStockWidgetComponent } from './widgets/low-stock-widget.component';
           />
         }
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="dashboard-widgets grid-layout">
           @if (store.canView('revenueChart')) {
-            <div class="lg:col-span-2">
+            <div >
               <app-revenue-chart-widget [state]="widgetState('revenueChart')" (retry)="load()" />
             </div>
           }

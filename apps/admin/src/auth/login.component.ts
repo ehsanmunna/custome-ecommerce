@@ -18,18 +18,18 @@ import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/no
   standalone: true,
   imports: [ReactiveFormsModule, TranslocoPipe],
   template: `
-    <div class="flex min-h-screen items-center justify-center bg-[var(--color-surface-secondary)] px-4">
-      <div class="w-full max-w-md rounded-lg bg-[var(--color-surface)] p-8 shadow-sm">
-        <h1 class="mt-0 text-xl font-semibold text-[var(--color-text)]">
+    <div >
+      <div class="page">
+        <h1 >
           {{ 'auth.loginTitle' | transloco }}
         </h1>
-        <p class="mb-6 mt-2 text-sm text-[var(--color-text-muted)]">
+        <p >
           {{ 'auth.loginSubtitle' | transloco }}
         </p>
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <div class="mb-4">
-            <label for="email" class="mb-2 block font-medium text-[var(--color-text-secondary)]">
+          <div >
+            <label for="email" >
               {{ 'auth.email' | transloco }}
             </label>
             <input
@@ -38,17 +38,17 @@ import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/no
               formControlName="email"
               autocomplete="email"
               [placeholder]="'auth.emailPlaceholder' | transloco"
-              class="w-full rounded-md border border-[var(--color-border)] p-2 focus:border-[var(--color-primary)] focus:outline-none"
+              
             />
             @if (form.get('email')?.invalid && form.get('email')?.touched) {
-              <p class="mt-1 text-sm text-[var(--color-danger)]">
+              <p >
                 {{ 'auth.required' | transloco }}
               </p>
             }
           </div>
 
-          <div class="mb-4">
-            <label for="password" class="mb-2 block font-medium text-[var(--color-text-secondary)]">
+          <div >
+            <label for="password" >
               {{ 'auth.password' | transloco }}
             </label>
             <input
@@ -57,23 +57,23 @@ import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/no
               formControlName="password"
               autocomplete="current-password"
               [placeholder]="'auth.passwordPlaceholder' | transloco"
-              class="w-full rounded-md border border-[var(--color-border)] p-2 focus:border-[var(--color-primary)] focus:outline-none"
+              
             />
             @if (form.get('password')?.invalid && form.get('password')?.touched) {
-              <p class="mt-1 text-sm text-[var(--color-danger)]">
+              <p >
                 {{ 'auth.required' | transloco }}
               </p>
             }
           </div>
 
           @if (error()) {
-            <p class="mt-1 text-sm text-[var(--color-danger)]">{{ error() }}</p>
+            <p >{{ error() }}</p>
           }
 
           <button
             type="submit"
             [disabled]="loading()"
-            class="mt-2 w-full cursor-pointer rounded-md border-none bg-[var(--color-primary)] p-2 text-base text-[var(--color-primary-foreground)] disabled:cursor-not-allowed disabled:opacity-60"
+            
           >
             {{ (loading() ? 'auth.signingIn' : 'auth.signIn') | transloco }}
           </button>

@@ -24,7 +24,6 @@ import type { AdminUser, AuthSession } from '../../auth/auth.service';
 import { AuthService } from '../../auth/auth.service';
 import { NotificationService } from '../notifications/notification.service';
 import { authInterceptor } from './auth.interceptor';
-import { MessageService } from 'primeng/api';
 
 TestBed.initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());
 
@@ -88,7 +87,6 @@ describe('authInterceptor', () => {
         provideZonelessChangeDetection(),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideHttpClientTesting(),
-        MessageService,
         { provide: AuthService, useValue: auth },
         { provide: Router, useValue: router },
         {
