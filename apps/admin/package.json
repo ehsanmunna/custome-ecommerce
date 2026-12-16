@@ -36,6 +36,9 @@
     "@jsverse/transloco": "8.4.0",
     "api-sdk": "workspace:^",
     "chart.js": "4.6.1",
+    "primeicons": "5.0.0",
+    "@primeuix/themes": "2.0.0",
+    "primeng": "21.1.7",
     "rxjs": "^7.8.1"
   }
 }

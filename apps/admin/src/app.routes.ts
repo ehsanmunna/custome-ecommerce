@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './auth/login.component';
+import { LoginComponent } from './auth/login/login.component';
 import { LogoutComponent } from './auth/logout.component';
 import { ForbiddenComponent } from './auth/forbidden.component';
 import { authGuard } from './auth/auth.guard';

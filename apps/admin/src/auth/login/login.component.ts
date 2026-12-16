@@ -7,29 +7,27 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AuthService } from './auth.service';
+import { AuthService } from '../auth.service';
+import { CardModule } from 'primeng/card';
 import { finalize } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NotificationService } from '../core/notifications/notification.service';
-import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/notification-messages';
+import { NotificationService } from '../../core/notifications/notification.service';
+import { isGlobalHttpError, extractErrorMessage } from '../../core/notifications/notification-messages';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslocoPipe],
+  imports: [ReactiveFormsModule, TranslocoPipe, CardModule],
   template: `
-    <div >
-      <div class="page">
-        <h1 >
-          {{ 'auth.loginTitle' | transloco }}
-        </h1>
-        <p >
-          {{ 'auth.loginSubtitle' | transloco }}
-        </p>
+    <div class="p-page">
+      <p-card>
+        <ng-template p-header>
+          <h2>{{ 'auth.loginTitle' | transloco }}</h2>
+        </ng-template>
 
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
-          <div >
-            <label for="email" >
+          <div class="form-group">
+            <label for="email" class="form-label">
               {{ 'auth.email' | transloco }}
             </label>
             <input
@@ -38,17 +36,16 @@ import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/no
               formControlName="email"
               autocomplete="email"
               [placeholder]="'auth.emailPlaceholder' | transloco"
-              
             />
             @if (form.get('email')?.invalid && form.get('email')?.touched) {
-              <p >
+              <p class="error-text">
                 {{ 'auth.required' | transloco }}
               </p>
             }
           </div>
 
-          <div >
-            <label for="password" >
+          <div class="form-group">
+            <label for="password" class="form-label">
               {{ 'auth.password' | transloco }}
             </label>
             <input
@@ -57,28 +54,27 @@ import { isGlobalHttpError, extractErrorMessage } from '../core/notifications/no
               formControlName="password"
               autocomplete="current-password"
               [placeholder]="'auth.passwordPlaceholder' | transloco"
-              
             />
             @if (form.get('password')?.invalid && form.get('password')?.touched) {
-              <p >
+              <p class="error-text">
                 {{ 'auth.required' | transloco }}
               </p>
             }
           </div>
 
-          @if (error()) {
-            <p >{{ error() }}</p>
-          }
-
           <button
             type="submit"
+            class="login-button"
             [disabled]="loading()"
-            
           >
-            {{ (loading() ? 'auth.signingIn' : 'auth.signIn') | transloco }}
+            {{ loading() ? 'auth.signingIn' : 'auth.signIn' | transloco }}
           </button>
         </form>
-      </div>
+
+        <ng-template p-footer>
+          <p>{{ 'auth.forgotPassword' | transloco }}</p>
+        </ng-template>
+      </p-card>
     </div>
   `,
 })
