@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { ToastModule } from 'primeng/toast';
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -26,13 +25,20 @@ import { TopbarComponent } from '../topbar/topbar.component';
 @Component({
   selector: 'app-admin-shell',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, TranslocoPipe, ToastModule],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main-content">
       {{ 'shell.skipToContent' | transloco }}
     </a>
-    <p-toast [baseZIndex]="1100" />
+    <div class="notification-stack" aria-live="polite" aria-atomic="true">
+      @for (item of notification.messages(); track item.id) {
+        <div class="notification notification-{{ item.severity }}" role="status">
+          <span>{{ item.detail }}</span>
+          <button type="button" class="notification-close" (click)="notification.dismiss(item.id)" aria-label="Close">&times;</button>
+        </div>
+      }
+    </div>
 
     <div
       class="layout-wrapper"
@@ -63,8 +69,8 @@ import { TopbarComponent } from '../topbar/topbar.component';
     :host {
       display: block;
       min-height: 100vh;
-      background: var(--p-surface-50);
-      color: var(--p-text-color);
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
     }
 
     .layout-wrapper {
@@ -97,8 +103,8 @@ import { TopbarComponent } from '../topbar/topbar.component';
       z-index: 100;
       padding: 0.5rem 0.75rem;
       border-radius: 0.35rem;
-      background: var(--p-primary-500);
-      color: var(--p-primary-contrast-color);
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
       font-size: 0.875rem;
       font-weight: 600;
       text-decoration: none;
@@ -123,7 +129,7 @@ export class AdminShellComponent {
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   private readonly preferences = inject(PreferencesService);
-  private readonly notification = inject(NotificationService);
+  readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {

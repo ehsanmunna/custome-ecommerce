@@ -448,7 +448,9 @@ describe('admin list page layout order', () => {
         const element: HTMLElement = createFixture(layoutCase).nativeElement;
         const breadcrumb = element.querySelector(layoutCase.breadcrumb ?? 'nav');
         const title = element.querySelector(layoutCase.title ?? 'h1');
-        const toolbar = element.querySelector(layoutCase.toolbar ?? 'div.flex');
+        const toolbar = element.querySelector(
+          layoutCase.toolbar ?? 'app-list-toolbar, .list-toolbar, .toolbar, .flex-layout',
+        );
         const content = element.querySelector(layoutCase.content);
 
         expect(breadcrumb).not.toBeNull();

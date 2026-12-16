@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-list-toolbar',
   standalone: true,
   template: `
-    <div class="list-toolbar mb-4 flex flex-wrap items-center gap-2">
+    <div class="list-toolbar">
       <ng-content />
     </div>
   `,

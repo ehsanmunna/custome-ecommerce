@@ -1,12 +1,11 @@
 # Admin Dashboard
 
-Angular admin dashboard for the custom e-commerce platform. Built with Angular 21, PrimeNG 21, Tailwind CSS v4, and Transloco.
+Angular admin dashboard for the custom e-commerce platform. Built with Angular 21, plain CSS, and Transloco.
 
 ## Tech Stack
 
 - Angular 21.2 (standalone components, OnPush)
-- PrimeNG 21.1 + `@primeuix/themes` + PrimeIcons
-- Tailwind CSS v4 + `tailwindcss-primeui`
+- Plain CSS shared component classes
 - Transloco 8 (i18n: English `en`, Bangla `bn`)
 - Angular CDK 21
 
@@ -58,7 +57,7 @@ Shape (`apps/admin/src/assets/client.config.json`):
 
 - `name`: Client display name shown in the topbar (falls back to "Admin")
 - `logo`: Optional logo URL; when absent, the client name is shown instead
-- `primaryColor`: Hex color used to generate the PrimeNG theme preset
+- `primaryColor`: Hex color used to set the primary theme token
 - `defaultLanguage`: Default UI language (`en` or `bn`)
 
 ## Internationalization
@@ -72,15 +71,8 @@ All shell, menu, dashboard, status, and common UI text is rendered through Trans
 
 ## Theme and Styling
 
-CSS layer order declared in `apps/admin/src/styles.css`:
-
-```css
-@layer theme, base, primeng, components, utilities;
-```
-
-PrimeNG is configured with `cssLayer: { name: 'primeng', order: 'theme, base, primeng, components, utilities' }` and `darkModeSelector: '.app-dark'`. This places PrimeNG before Tailwind utilities, so layout utilities can override component styles without `!important`.
-
-Chart colors and component theme tokens are read at runtime from PrimeNG CSS variables (`--p-primary-500`, `--p-surface-500`, etc.) — no hex values appear in component code.
+Shared semantic classes and theme tokens live in `src/styles.css` and `src/theme/theme.css`.
+The admin supports `light`, `dark`, and `client-branded` modes through the existing `html` classes and `localStorage` preference.
 
 ## Verification Commands
 

@@ -1,16 +1,16 @@
-<div class="p-4 max-w-[1000px] mx-auto">
-  <nav class="mb-4 text-sm text-[var(--color-text-muted)]">
-    <a routerLink="/" class="text-[var(--color-primary)] underline">Dashboard</a> &gt; Returns
+<div class="page">
+  <nav >
+    <a routerLink="/" >Dashboard</a> &gt; Returns
   </nav>
 
-  <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">Returns</h1>
+  <h1 >Returns</h1>
 
-  <div class="flex gap-2 mb-4 items-center flex-wrap">
-    <label class="flex items-center gap-1">
-      <label class="font-medium text-sm text-[var(--color-text-secondary)]">Status</label>
+  <div class="list-toolbar">
+    <label >
+      <label >Status</label>
       <select
         formControlName="statusFilter"
-        class="w-full p-2 border border-[var(--color-border)] rounded-md"
+        
       >
         <option value="">All</option>
         @for (s of return_statuses; track s) {
@@ -20,62 +20,62 @@
     </label>
     <button
       (click)="loadReturns()"
-      class="px-4 py-2 border-none rounded-md cursor-pointer border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)]/10"
+      
     >
       Refresh
     </button>
   </div>
 
-  @if (error) {
-    <div class="text-[var(--color-danger)] mb-4">{{ error }}</div>
+  @if (error()) {
+    <div >{{ error() }}</div>
   }
 
-  @if (returns.length) {
-    <table class="w-full border-collapse mb-4">
+  @if (returns().length) {
+    <table >
       <thead>
         <tr>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Return #
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Order #
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Status
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Refund
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Created
           </th>
         </tr>
       </thead>
       <tbody>
-        @for (r of returns; track r) {
+        @for (r of returns(); track r) {
           <tr>
-            <td class="border border-[var(--color-border)] p-2 text-left">#{{ r.id }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ r.orderId }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ r.status }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">
+            <td >#{{ r.id }}</td>
+            <td >{{ r.orderId }}</td>
+            <td >{{ r.status }}</td>
+            <td >
               {{ r.refundTotal.amount / 100 | currency }} {{ r.refundTotal.currency }}
             </td>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ r.createdAt }}</td>
+            <td >{{ r.createdAt }}</td>
           </tr>
         }
       </tbody>
     </table>
   } @else {
-    <p class="text-[var(--color-text-muted)]">No returns found.</p>
+    <p >No returns found.</p>
   }
 </div>

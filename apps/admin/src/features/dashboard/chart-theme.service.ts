@@ -28,17 +28,17 @@ export class ChartThemeService {
 
   getColors(): ChartColors {
     return {
-      primary: this.getCssVariable('--p-primary-500'),
-      primaryLight: this.getCssVariable('--p-primary-100'),
-      surface: this.getCssVariable('--p-surface-500'),
-      surfaceLight: this.getCssVariable('--p-surface-100'),
-      text: this.getCssVariable('--p-text-color'),
-      textMuted: this.getCssVariable('--p-text-muted-color'),
-      border: this.getCssVariable('--p-border-color'),
-      success: this.getCssVariable('--p-green-500'),
-      warning: this.getCssVariable('--p-yellow-500'),
-      danger: this.getCssVariable('--p-red-500'),
-      info: this.getCssVariable('--p-blue-500'),
+      primary: this.getCssVariable('--color-primary'),
+      primaryLight: this.getCssVariable('--color-primary-light'),
+      surface: this.getCssVariable('--color-surface'),
+      surfaceLight: this.getCssVariable('--color-surface-secondary'),
+      text: this.getCssVariable('--color-text'),
+      textMuted: this.getCssVariable('--color-text-muted'),
+      border: this.getCssVariable('--color-border'),
+      success: this.getCssVariable('--color-success'),
+      warning: this.getCssVariable('--color-warning'),
+      danger: this.getCssVariable('--color-danger'),
+      info: this.getCssVariable('--color-info'),
     };
   }
 

@@ -1,0 +1,67 @@
+<div class="page">
+  <app-page-header
+    title="Customers"
+    [breadcrumbs]="[{ label: 'Dashboard', link: '/dashboard' }, { label: 'Customers' }]"
+  />
+
+  <app-list-toolbar>
+    <form (ngSubmit)="submitSearch()" >
+      <input
+        [(ngModel)]="search"
+        name="customerSearch"
+        class="input"
+        type="search"
+        maxlength="200"
+        placeholder="Search name, email, or phone"
+        aria-label="Search customers"
+      />
+      <button type="submit" class="btn btn-primary">Search</button>
+      @if (submittedSearch) {
+        <button type="button" class="btn btn-link" (click)="clearSearch()">Clear</button>
+      }
+    </form>
+  </app-list-toolbar>
+
+  @if (loading()) {
+    <div class="card muted">Loading customers...</div>
+  } @else if (error()) {
+    <div class="card error-text">{{ error() }}</div>
+  } @else if (customers().length === 0) {
+    <div class="card muted">No matching customers.</div>
+  } @else {
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of customers(); track customer.id) {
+            <tr>
+              <td>{{ customerName(customer) }}</td>
+              <td>{{ customer.email || '-' }}</td>
+              <td>{{ customer.phone || '-' }}</td>
+              <td>{{ customer.status }}</td>
+              <td>{{ customer.createdAt | date:'mediumDate' }}</td>
+              <td>
+                <a class="btn btn-link" [routerLink]="['/customers', customer.id]">View</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav  aria-label="Customer pagination">
+      <button type="button" class="btn" [disabled]="page <= 1" (click)="changePage(page - 1)">Previous</button>
+      <span class="muted">Page {{ page }} of {{ totalPages }}</span>
+      <button type="button" class="btn" [disabled]="page >= totalPages" (click)="changePage(page + 1)">Next</button>
+    </nav>
+  }
+</div>

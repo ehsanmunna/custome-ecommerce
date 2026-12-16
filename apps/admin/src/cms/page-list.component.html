@@ -1,62 +1,62 @@
-<div class="p-4 max-w-[1000px] mx-auto">
-  <nav class="mb-4 text-sm text-[var(--color-text-muted)]">
-    <a routerLink="/" class="text-[var(--color-primary)] underline">Dashboard</a> &gt; CMS Pages
+<div class="page">
+  <nav >
+    <a routerLink="/" >Dashboard</a> &gt; CMS Pages
   </nav>
 
-  <h1 class="mt-0 text-2xl font-semibold text-[var(--color-text)]">CMS Pages</h1>
+  <h1 >CMS Pages</h1>
 
-  <div class="flex gap-2 mb-4 items-center flex-wrap">
+  <div class="list-toolbar">
     @if (auth.hasPermission(permissions.cms.pages.create)) {
       <button
         (click)="openCreateModal()"
-        class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+        
       >
         + New Page
       </button>
     }
   </div>
 
-  @if (error) {
-    <div class="text-[var(--color-danger)] mb-4">{{ error }}</div>
+  @if (error()) {
+    <div >{{ error() }}</div>
   }
 
-  @if (pages.length) {
-    <table class="w-full border-collapse mb-4">
+  @if (pages().length) {
+    <table >
       <thead>
         <tr>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Title
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Slug
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Status
           </th>
           <th
-            class="border border-[var(--color-border)] p-2 text-left bg-[var(--color-surface-secondary)]"
+            
           >
             Actions
           </th>
         </tr>
       </thead>
       <tbody>
-        @for (p of pages; track p) {
+        @for (p of pages(); track p) {
           <tr>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ localeTitle(p) }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ localeSlug(p) }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">{{ localeStatus(p) }}</td>
-            <td class="border border-[var(--color-border)] p-2 text-left">
+            <td >{{ localeTitle(p) }}</td>
+            <td >{{ localeSlug(p) }}</td>
+            <td >{{ localeStatus(p) }}</td>
+            <td >
               @if (auth.hasPermission(permissions.cms.pages.update)) {
                 <button
                   (click)="openEditModal(p)"
-                  class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+                  
                 >
                   Edit
                 </button>
@@ -64,7 +64,7 @@
               @if (auth.hasPermission(permissions.cms.pages.delete)) {
                 <button
                   (click)="deletePage(p.id)"
-                  class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-danger)] text-[var(--color-danger-foreground)]"
+                  
                 >
                   Delete
                 </button>
@@ -75,96 +75,96 @@
       </tbody>
     </table>
   } @else {
-    <p class="text-[var(--color-text-muted)]">No CMS pages found.</p>
+    <p >No CMS pages found.</p>
   }
 
   @if (createModal) {
-    <div class="fixed inset-0 bg-black/50 flex items-center justify-center">
+    <div >
       <div
-        class="bg-[var(--color-surface)] p-6 rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        class="page"
       >
-        <h2 class="mt-0 text-lg font-semibold text-[var(--color-text)]">Create CMS Page</h2>
+        <h2 >Create CMS Page</h2>
         <form [formGroup]="createForm" (ngSubmit)="createPage()">
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Title (en)</label
             >
             <input
               formControlName="titleEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Slug (en)</label
             >
             <input
               formControlName="slugEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Status</label
             >
             <select
               formControlName="statusEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
               <option value="archived">Archived</option>
             </select>
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Body (en)</label
             >
             <textarea
               formControlName="bodyEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
               rows="3"
             ></textarea>
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Title (bn)</label
             >
             <input
               formControlName="titleBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Slug (bn)</label
             >
             <input
               formControlName="slugBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Body (bn)</label
             >
             <textarea
               formControlName="bodyBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
               rows="3"
             ></textarea>
           </div>
           <button
             type="submit"
-            [disabled]="createForm.invalid || creating"
-            class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+            [disabled]="createForm.invalid || creating()"
+            
           >
             Create
           </button>
           <button
             type="button"
             (click)="closeCreateModal()"
-            class="px-4 py-2 border-none rounded-md cursor-pointer ml-2"
+            
           >
             Cancel
           </button>
@@ -174,92 +174,92 @@
   }
 
   @if (editModal && editingPage) {
-    <div class="fixed inset-0 bg-black/50 flex items-center justify-center">
+    <div >
       <div
-        class="bg-[var(--color-surface)] p-6 rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        class="page"
       >
-        <h2 class="mt-0 text-lg font-semibold text-[var(--color-text)]">Edit CMS Page</h2>
+        <h2 >Edit CMS Page</h2>
         <form [formGroup]="editForm" (ngSubmit)="updatePage()">
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Title (en)</label
             >
             <input
               formControlName="titleEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Slug (en)</label
             >
             <input
               formControlName="slugEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Status</label
             >
             <select
               formControlName="statusEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             >
               <option value="draft">Draft</option>
               <option value="published">Published</option>
               <option value="archived">Archived</option>
             </select>
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Body (en)</label
             >
             <textarea
               formControlName="bodyEn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
               rows="3"
             ></textarea>
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Title (bn)</label
             >
             <input
               formControlName="titleBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Slug (bn)</label
             >
             <input
               formControlName="slugBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
             />
           </div>
-          <div class="mb-3">
-            <label class="block mb-1 font-medium text-sm text-[var(--color-text-secondary)]"
+          <div >
+            <label 
               >Body (bn)</label
             >
             <textarea
               formControlName="bodyBn"
-              class="w-full p-2 border border-[var(--color-border)] rounded-md"
+              
               rows="3"
             ></textarea>
           </div>
           <button
             type="submit"
-            [disabled]="editForm.invalid || updating"
-            class="px-4 py-2 border-none rounded-md cursor-pointer bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+            [disabled]="editForm.invalid || updating()"
+            
           >
             Save
           </button>
           <button
             type="button"
             (click)="closeEditModal()"
-            class="px-4 py-2 border-none rounded-md cursor-pointer ml-2"
+            
           >
             Cancel
           </button>

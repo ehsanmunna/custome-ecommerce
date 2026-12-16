@@ -1,0 +1,79 @@
+<div class="page">
+  <app-page-header
+    title="Customer details"
+    [breadcrumbs]="[
+      { label: 'Dashboard', link: '/dashboard' },
+      { label: 'Customers', link: '/customers' },
+      { label: 'Details' }
+    ]"
+  >
+    <a class="btn" routerLink="/customers">Back to customers</a>
+  </app-page-header>
+
+  @if (loading()) {
+    <div class="card muted">Loading customer...</div>
+  } @else if (notFound()) {
+    <div class="card muted">Customer not found.</div>
+  } @else if (error()) {
+    <div class="card error-text">{{ error() }}</div>
+  } @else if (customer(); as customer) {
+    <section class="card">
+      <h2 >{{ customerName(customer) }}</h2>
+      <dl >
+        <div><dt class="muted">Email</dt><dd>{{ customer.email || '-' }}</dd></div>
+        <div><dt class="muted">Phone</dt><dd>{{ customer.phone || '-' }}</dd></div>
+        <div><dt class="muted">Status</dt><dd>{{ customer.status }}</dd></div>
+        <div><dt class="muted">Created</dt><dd>{{ customer.createdAt | date:'medium' }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Addresses</h2>
+      @if (customer.addresses.length === 0) {
+        <p class="muted">No addresses.</p>
+      } @else {
+        <div >
+          @for (address of customer.addresses; track address.id) {
+            <article class="card">
+              @if (address.label) {
+                <p><strong>{{ address.label }}</strong></p>
+              }
+              <p>{{ address.recipientName }} - {{ address.recipientPhone }}</p>
+              <p>
+                {{ address.addressLine1 }}
+                @if (address.addressLine2) {
+                  , {{ address.addressLine2 }}
+                }
+              </p>
+              <p>{{ address.area ? address.area + ', ' : '' }}{{ address.district }}, {{ address.division }}</p>
+              @if (address.postalCode) {
+                <p>{{ address.postalCode }}</p>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Recent orders</h2>
+      @if (customer.orders.length === 0) {
+        <p class="muted">No recent orders.</p>
+      } @else {
+        <table class="table">
+          <thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Created</th></tr></thead>
+          <tbody>
+            @for (order of customer.orders; track order.id) {
+              <tr>
+                <td><a class="btn btn-link" [routerLink]="['/orders', order.id]">{{ order.number }}</a></td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.total / 100 | number:'1.2-2' }}</td>
+                <td>{{ order.createdAt | date:'mediumDate' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  }
+</div>

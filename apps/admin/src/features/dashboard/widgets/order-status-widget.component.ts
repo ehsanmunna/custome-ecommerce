@@ -20,31 +20,31 @@ export interface OrderStatusAsyncState {
   imports: [TranslocoPipe],
   template: `
     <div
-      class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm"
+      
     >
-      <h3 class="mt-0 mb-4 text-lg font-semibold text-[var(--color-text)]">
+      <h3 >
         {{ 'dashboard.orderStatus' | transloco }}
       </h3>
 
       @if (state().status === 'loading') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="h-8 w-32 rounded-md bg-[var(--color-surface-secondary)] animate-pulse"></div>
+        <div >
+          <div ></div>
         </div>
       } @else if (state().status === 'empty') {
-        <div class="h-48 flex items-center justify-center">
-          <p class="text-sm text-[var(--color-text-muted)]">
+        <div >
+          <p >
             {{ 'dashboard.orderStatusEmpty' | transloco }}
           </p>
         </div>
       } @else if (state().status === 'error') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="text-center">
-            <p class="text-sm text-[var(--color-danger)]">
+        <div >
+          <div >
+            <p >
               {{ 'dashboard.widgetError' | transloco }}
             </p>
             <button
               (click)="retry.emit()"
-              class="mt-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-secondary)] transition-colors"
+              
             >
               {{ 'dashboard.widgetRetry' | transloco }}
             </button>
@@ -52,12 +52,12 @@ export interface OrderStatusAsyncState {
         </div>
       } @else {
         <canvas baseChart [data]="chartData()"></canvas>
-        <div class="mt-4 grid grid-cols-2 gap-4">
+        <div >
           @for (item of statusCounts(); track item.status) {
-            <div class="flex items-center gap-2 text-sm">
-              <span class="w-3 h-3 rounded-full" [style.background]="itemColor(item.status)"></span>
-              <span class="text-[var(--color-text)]">{{ item.status }}</span>
-              <span class="ml-auto text-[var(--color-text-muted)]">{{ item.count }}</span>
+            <div >
+              <span  [style.background]="itemColor(item.status)"></span>
+              <span >{{ item.status }}</span>
+              <span >{{ item.count }}</span>
             </div>
           }
         </div>
@@ -92,9 +92,9 @@ export class OrderStatusWidgetComponent {
         {
           data: counts.map((c) => c.count),
           backgroundColor: counts.map(
-            (_, i) => palette[i % palette.length] || 'var(--p-primary-500)',
+            (_, i) => palette[i % palette.length] || 'var(--color-primary)',
           ),
-          borderColor: counts.map(() => colors.surfaceLight || 'var(--p-surface-200)'),
+          borderColor: counts.map(() => colors.surfaceLight || 'var(--color-surface-secondary)'),
         },
       ],
     };
@@ -103,15 +103,15 @@ export class OrderStatusWidgetComponent {
   readonly itemColor = (status: string): string => {
     const colors = this.chartTheme.getColors();
     const map: Record<string, string> = {
-      pending: colors.warning || 'var(--p-yellow-500)',
-      confirmed: colors.primary || 'var(--p-primary-500)',
-      processing: colors.info || 'var(--p-blue-500)',
-      shipped: colors.primary || 'var(--p-primary-500)',
-      delivered: colors.success || 'var(--p-green-500)',
-      cancelled: colors.danger || 'var(--p-red-500)',
-      returned: colors.danger || 'var(--p-red-500)',
-      partially_delivered: colors.warning || 'var(--p-yellow-500)',
+      pending: colors.warning || 'var(--color-warning)',
+      confirmed: colors.primary || 'var(--color-primary)',
+      processing: colors.info || 'var(--color-info)',
+      shipped: colors.primary || 'var(--color-primary)',
+      delivered: colors.success || 'var(--color-success)',
+      cancelled: colors.danger || 'var(--color-danger)',
+      returned: colors.danger || 'var(--color-danger)',
+      partially_delivered: colors.warning || 'var(--color-warning)',
     };
-    return map[status] || colors.border || 'var(--p-border-color)';
+    return map[status] || colors.border || 'var(--color-border)';
   };
 }

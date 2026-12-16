@@ -21,47 +21,47 @@ export interface TopProductsAsyncState {
   imports: [TranslocoPipe],
   template: `
     <div
-      class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm"
+      
     >
-      <h3 class="mt-0 mb-4 text-lg font-semibold text-[var(--color-text)]">
+      <h3 >
         {{ 'dashboard.topProducts' | transloco }}
       </h3>
 
       @if (state().status === 'loading') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="h-8 w-32 rounded-md bg-[var(--color-surface-secondary)] animate-pulse"></div>
+        <div >
+          <div ></div>
         </div>
       } @else if (state().status === 'empty') {
-        <div class="h-48 flex items-center justify-center">
-          <p class="text-sm text-[var(--color-text-muted)]">
+        <div >
+          <p >
             {{ 'dashboard.noTopProducts' | transloco }}
           </p>
         </div>
       } @else if (state().status === 'error') {
-        <div class="h-48 flex items-center justify-center">
-          <div class="text-center">
-            <p class="text-sm text-[var(--color-danger)]">
+        <div >
+          <div >
+            <p >
               {{ 'dashboard.widgetError' | transloco }}
             </p>
             <button
               (click)="retry.emit()"
-              class="mt-2 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface-secondary)] transition-colors"
+              
             >
               {{ 'dashboard.widgetRetry' | transloco }}
             </button>
           </div>
         </div>
       } @else {
-        <ol class="list-decimal list-inside divide-y divide-[var(--color-border)]">
+        <ol >
           @for (product of products(); track product.rank) {
-            <li class="py-3 flex justify-between items-center">
-              <div class="flex items-center gap-3">
-                <span class="w-6 text-center font-medium text-[var(--color-text-muted)]">
+            <li >
+              <div >
+                <span >
                   {{ product.rank }}
                 </span>
-                <span class="text-[var(--color-text)]">{{ product.productName }}</span>
+                <span >{{ product.productName }}</span>
               </div>
-              <span class="text-[var(--color-text-secondary)]">{{
+              <span >{{
                 'dashboard.unitsSold' | transloco: { value: product.unitsSold }
               }}</span>
             </li>
@@ -70,8 +70,8 @@ export interface TopProductsAsyncState {
       }
 
       @if (isSample()) {
-        <div class="mt-2 flex items-center gap-1 text-xs text-[var(--color-text-muted)]">
-          <span class="pi pi-information-circle"></span>
+        <div >
+          <span ></span>
           {{ 'dashboard.sampleData' | transloco }}
         </div>
       }

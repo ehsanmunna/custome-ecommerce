@@ -99,7 +99,7 @@ function darken(base: number, factor: number): number {
 }
 
 /**
- * Builds the 11-shade primary palette consumed by the PrimeNG preset.
+ * Builds the 11-shade primary palette consumed by the framework-neutral theme.
  * Shade 500 is always the configured colour; lighter and darker shades are
  * derived from the same hue and saturation.
  */

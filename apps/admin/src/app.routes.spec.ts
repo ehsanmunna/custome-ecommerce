@@ -13,6 +13,7 @@ const expectedRequirements: Record<string, { permissions: string[]; permissionMo
     permissionMode: 'any',
   },
   customers: { permissions: [P.customers.read], permissionMode: 'all' },
+  'customers/:customerId': { permissions: [P.customers.read], permissionMode: 'all' },
   products: { permissions: [P.catalog.products.read], permissionMode: 'all' },
   categories: { permissions: [P.catalog.categories.read], permissionMode: 'all' },
   brands: { permissions: [P.catalog.brands.read], permissionMode: 'all' },
@@ -97,5 +98,14 @@ describe('admin route permission requirements', () => {
     expect(dashboard?.loadComponent).toBeTypeOf('function');
     const { DashboardComponent } = await import('./features/dashboard/dashboard.component');
     await expect(dashboard?.loadComponent?.()).resolves.toBe(DashboardComponent);
+  });
+
+  it('lazy-loads and guards the customer detail route', async () => {
+    const customerDetail = protectedRoutes.find((route) => route.path === 'customers/:customerId');
+
+    expect(customerDetail?.canActivate).toEqual([permissionGuard]);
+    expect(customerDetail?.data?.['permissions']).toEqual([P.customers.read]);
+    const { CustomerDetailComponent } = await import('./customers/customer-detail.component');
+    await expect(customerDetail?.loadComponent?.()).resolves.toBe(CustomerDetailComponent);
   });
 });
