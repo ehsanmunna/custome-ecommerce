@@ -27,12 +27,8 @@ export interface InventoryPage {
 @Component({
   selector: 'app-low-stock-indicators',
   standalone: true,
-  imports: [RouterLink],
   template: `
     <div class="page">
-      <nav >
-        <a routerLink="/" >Dashboard</a> &gt; Low Stock
-      </nav>
 
       <h1 >Low Stock Indicators</h1>
 

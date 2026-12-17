@@ -8,7 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
@@ -59,7 +59,7 @@ export interface AttributeDefinitionPage {
 @Component({
   selector: 'app-variant-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './variant-list.component.html',
 })
 export class VariantListComponent implements OnInit {

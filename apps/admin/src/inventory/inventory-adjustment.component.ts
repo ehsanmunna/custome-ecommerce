@@ -56,7 +56,7 @@ export interface InventoryAdjustmentResult {
 @Component({
   selector: 'app-inventory-adjustment',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './inventory-adjustment.component.html',
 })
 export class InventoryAdjustmentComponent implements OnInit {

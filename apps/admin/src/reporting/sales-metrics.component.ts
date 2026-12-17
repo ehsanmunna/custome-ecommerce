@@ -18,13 +18,9 @@ export interface AnalyticsOverview {
 @Component({
   selector: 'app-sales-metrics',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   template: `
     <div class="page">
-      <nav >
-        <a routerLink="/" >Dashboard</a> &gt; Sales
-        Metrics
-      </nav>
 
       <h1 >Sales Metrics</h1>
 

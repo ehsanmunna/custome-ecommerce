@@ -42,7 +42,7 @@ export interface CouponPage {
 @Component({
   selector: 'app-coupon-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './coupon-list.component.html',
 })
 export class CouponListComponent implements OnInit {

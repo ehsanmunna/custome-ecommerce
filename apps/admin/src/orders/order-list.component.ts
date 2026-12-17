@@ -43,7 +43,7 @@ export interface OrderPage {
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './order-list.component.html',
 })
 export class OrderListComponent implements OnInit {

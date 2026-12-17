@@ -47,7 +47,7 @@ export interface ReservationInput {
 @Component({
   selector: 'app-inventory-reservation',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './inventory-reservation.component.html',
 })
 export class InventoryReservationComponent implements OnInit {

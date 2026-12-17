@@ -41,7 +41,7 @@ export interface VariantPage {
 @Component({
   selector: 'app-inventory-list',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   templateUrl: './inventory-list.component.html',
 })
 export class InventoryListComponent implements OnInit {

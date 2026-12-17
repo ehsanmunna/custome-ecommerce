@@ -272,12 +272,9 @@ export class AdminUserFormComponent implements OnInit {
 @Component({
   selector: 'app-admin-users-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, AdminUserFormComponent, TranslocoPipe, RouterLink],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, AdminUserFormComponent, TranslocoPipe],
   template: `
     <div class="page">
-      <nav >
-        <a routerLink="/" >Dashboard</a> &gt; Users
-      </nav>
 
       <h1 >
         {{ 'menu.users' | transloco }}

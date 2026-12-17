@@ -8,7 +8,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
@@ -49,7 +48,7 @@ export interface BrandPage {
 @Component({
   selector: 'app-brand-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbModule],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './brand-list.component.html',
 })
 export class BrandListComponent implements OnInit {

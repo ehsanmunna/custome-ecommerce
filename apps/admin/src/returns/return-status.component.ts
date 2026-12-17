@@ -33,7 +33,7 @@ const ALLOWED_TRANSITIONS: Record<string, string[]> = {
 @Component({
   selector: 'app-return-status',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './return-status.component.html',
 })
 export class ReturnStatusComponent implements OnInit {
