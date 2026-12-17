@@ -1,0 +1,50 @@
+/* Login page - PrimeNG p-card layout */
+@use "@primeuix/themes/aura" as aura;
+
+/* Form structure */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-on-surface-variant, #6b7280);
+}
+
+/* Input fields - themed with CSS custom properties from Aura */
+input[type='email'],
+input[type='password'] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-background, #ffffff);
+  color: var(--color-on-surface, #111827);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type='email']:focus,
+input[type='password']:focus {
+  outline: none;
+  border-color: var(--color-primary, #3b82f6);
+  box-shadow: 0 0 0 3px var(--color-primary-light, #eff6ff);
+}
+
+input[type='email']:invalid:focus,
+input[type='password']:invalid:focus {
+  border-color: var(--color-danger, #ef4444);
+}
+
+/* Error text */
+.error-text {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-danger, #ef4444);
+}
+
+/* PrimeNG p-card integrates with Aura theme via CSS custom properties */
+/* No custom card styling needed - p-card uses aura theme */

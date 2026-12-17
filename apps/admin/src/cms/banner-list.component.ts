@@ -51,7 +51,7 @@ function localeBannerTitle(banner: Banner): string {
 @Component({
   selector: 'app-banner-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './banner-list.component.html',
 })
 export class BannerListComponent implements OnInit {

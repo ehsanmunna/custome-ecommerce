@@ -8,6 +8,8 @@
 @import "@fontsource/hind-siliguri/700.css";
 @import "./theme/theme.css";
 
+@import "primeicons/primeicons.css";
+
 * { box-sizing: border-box; }
 
 .page { width: 100%; max-width: 1200px; margin-inline: auto; padding: var(--spacing-md); }

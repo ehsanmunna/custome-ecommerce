@@ -40,7 +40,7 @@ export interface ShippingZonePage {
 @Component({
   selector: 'app-shipping-zone-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './shipping-zone-list.component.html',
 })
 export class ShippingZoneListComponent implements OnInit {

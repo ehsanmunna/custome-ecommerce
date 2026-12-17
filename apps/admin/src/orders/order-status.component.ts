@@ -35,7 +35,7 @@ const ALLOWED_TRANSITIONS: Record<string, string[]> = {
 @Component({
   selector: 'app-order-status',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './order-status.component.html',
 })
 export class OrderStatusComponent implements OnInit {

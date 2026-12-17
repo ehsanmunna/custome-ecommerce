@@ -41,7 +41,7 @@ const RETURN_STATUSES = ['requested', 'approved', 'rejected', 'received', 'refun
 @Component({
   selector: 'app-return-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './return-list.component.html',
 })
 export class ReturnListComponent implements OnInit {

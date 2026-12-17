@@ -37,7 +37,6 @@ export interface MovementLedgerEntry {
 @Component({
   selector: 'app-stock-movements',
   standalone: true,
-  imports: [RouterLink],
   templateUrl: './stock-movements.component.html',
 })
 export class StockMovementsComponent implements OnInit {

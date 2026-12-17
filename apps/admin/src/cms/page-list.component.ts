@@ -57,7 +57,7 @@ function localeSlug(page: CmsPage): string {
 @Component({
   selector: 'app-page-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './page-list.component.html',
 })
 export class PageListComponent implements OnInit {

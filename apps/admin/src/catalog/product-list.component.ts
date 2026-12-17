@@ -8,7 +8,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
@@ -112,7 +111,7 @@ export interface MediaAsset {
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './product-list.component.html',
 })
 export class ProductListComponent implements OnInit {

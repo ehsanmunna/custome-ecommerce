@@ -11,7 +11,7 @@ import {
   isGlobalHttpError,
   NOTIFICATION_MESSAGES,
 } from '../core/notifications/notification-messages';
-import { PageHeaderComponent, type PageBreadcrumb } from '../shared/ui/page-header/page-header.component';
+import { PageHeaderComponent } from '../shared/ui/page-header/page-header.component';
 import { ListToolbarComponent } from '../shared/ui/list-toolbar/list-toolbar.component';
 import { AdminRoleFormComponent, type RoleFormValue } from './admin-role-form.component';
 import {
@@ -34,7 +34,7 @@ type RoleTypeFilter = 'all' | 'system' | 'custom';
   imports: [CommonModule, PageHeaderComponent, ListToolbarComponent, AdminRoleFormComponent],
   template: `
     <div class="page">
-      <app-page-header title="Roles" [breadcrumbs]="breadcrumbs">
+      <app-page-header title="Roles">
         @if (auth.hasPermission(permissionKeys.roles.create)) {
           <button type="button" class="btn btn-primary" (click)="openCreateModal()">New role</button>
         }
@@ -139,11 +139,6 @@ type RoleTypeFilter = 'all' | 'system' | 'custom';
   `,
 })
 export class AdminRolesListComponent implements OnInit {
-  readonly breadcrumbs: PageBreadcrumb[] = [
-    { label: 'Dashboard', link: '/' },
-    { label: 'Settings', link: '/settings' },
-    { label: 'Roles' },
-  ];
 
   roles = signal<Role[]>([]);
   permissions = signal<Permission[]>([]);

@@ -1,26 +1,25 @@
 import { Component, DestroyRef, Inject, inject, OnInit, signal } from '@angular/core';
 
+import { HttpClient } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
-  FormsModule,
-  ReactiveFormsModule,
   FormBuilder,
   FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
-import { AuthService } from '../auth/auth.service';
-import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
-import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NotificationService } from '../core/notifications/notification.service';
-import {
-  NOTIFICATION_MESSAGES,
-  isGlobalHttpError,
-  extractErrorMessage,
-} from '../core/notifications/notification-messages';
+import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
+import { AuthService } from '../auth/auth.service';
+import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
 import { ImageService } from '../core/image-storage/image-storage.service';
+import {
+  extractErrorMessage,
+  isGlobalHttpError,
+  NOTIFICATION_MESSAGES,
+} from '../core/notifications/notification-messages';
+import { NotificationService } from '../core/notifications/notification.service';
 
 export interface MediaAsset {
   id: string;
@@ -45,7 +44,7 @@ export interface MediaPage {
 @Component({
   selector: 'app-media-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './media-list.component.html',
 })
 export class MediaListComponent implements OnInit {

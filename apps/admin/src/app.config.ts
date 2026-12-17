@@ -7,6 +7,8 @@ import { authInterceptor } from './core/http/auth.interceptor';
 import { provideClientConfig } from './core/config/client-config.service';
 import { provideClientTheme } from './core/theme/client-preset';
 import { provideAdminTransloco, provideClientLanguage } from './core/i18n/admin-transloco';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 
 const apiBaseUrl = process.env['ADMIN_API_BASE_URL'] || defaultAdminAuthConfig.apiBaseUrl;
 
@@ -19,5 +21,10 @@ export const appConfig: ApplicationConfig = {
     ...provideAdminTransloco(),
     provideClientLanguage(),
     { provide: ADMIN_AUTH_CONFIG, useValue: { ...defaultAdminAuthConfig, apiBaseUrl } },
+    providePrimeNG({
+      theme: {
+        preset: Aura
+      }
+    })
   ],
 };

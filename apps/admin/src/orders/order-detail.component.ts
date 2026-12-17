@@ -43,7 +43,7 @@ export interface OrderDetail {
 @Component({
   selector: 'app-order-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './order-detail.component.html',
 })
 export class OrderDetailComponent implements OnInit {
