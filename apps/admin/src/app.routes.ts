@@ -33,6 +33,7 @@ import { BannerListComponent } from './cms/banner-list.component';
 import { SalesMetricsComponent } from './reporting/sales-metrics.component';
 import { LowStockIndicatorsComponent } from './reporting/low-stock-indicators.component';
 import { AdminShellComponent } from './layout/shell/admin-shell.component';
+import { withCrumbs } from './core/breadcrumb/route-crumbs';
 
 const P = ADMIN_PERMISSIONS;
 
@@ -76,48 +77,87 @@ export const routes: Routes = [
       },
       {
         path: 'customers',
-        data: permissionRequirementAll(P.customers.read),
+        data: withCrumbs(permissionRequirementAll(P.customers.read), { label: 'Customers' }),
         canActivate: [permissionGuard],
         loadComponent: () => import('./customers/customers.component').then(m => m.CustomersComponent),
       },
       {
         path: 'customers/:customerId',
-        data: permissionRequirementAll(P.customers.read),
+        data: withCrumbs(permissionRequirementAll(P.customers.read), { label: 'Customers', link: '/customers' }),
         canActivate: [permissionGuard],
         loadComponent: () => import('./customers/customer-detail.component').then(m => m.CustomerDetailComponent),
       },
-      { path: 'products', component: ProductListComponent, data: permissionRequirementAll(P.catalog.products.read), canActivate: [permissionGuard] },
-      { path: 'categories', component: CategoryListComponent, data: permissionRequirementAll(P.catalog.categories.read), canActivate: [permissionGuard] },
-      { path: 'brands', component: BrandListComponent, data: permissionRequirementAll(P.catalog.brands.read), canActivate: [permissionGuard] },
-      { path: 'attributes', component: AttributeListComponent, data: permissionRequirementAll(P.catalog.categories.read), canActivate: [permissionGuard] },
-      { path: 'products/:productId/variants', component: VariantListComponent, data: permissionRequirementAll(P.catalog.products.read), canActivate: [permissionGuard] },
-      { path: 'media', component: MediaListComponent, data: permissionRequirementAll(P.imageStorage.read), canActivate: [permissionGuard] },
-      { path: 'inventory', component: InventoryListComponent, data: permissionRequirementAll(P.inventory.read), canActivate: [permissionGuard] },
-      { path: 'inventory/adjust', component: InventoryAdjustmentComponent, data: permissionRequirementAll(P.inventory.adjust), canActivate: [permissionGuard] },
-      { path: 'inventory/reservations', component: InventoryReservationComponent, data: permissionRequirementAll(P.inventory.read), canActivate: [permissionGuard] },
-      { path: 'inventory/movements', component: StockMovementsComponent, data: permissionRequirementAll(P.inventory.read), canActivate: [permissionGuard] },
-      { path: 'orders', component: OrderListComponent, data: permissionRequirementAll(P.orders.read), canActivate: [permissionGuard] },
-      { path: 'orders/:orderId', component: OrderDetailComponent, data: permissionRequirementAll(P.orders.read), canActivate: [permissionGuard] },
-      { path: 'orders/:orderId/status', component: OrderStatusComponent, data: permissionRequirementAll(P.orders.statusUpdate), canActivate: [permissionGuard] },
-      { path: 'returns', component: ReturnListComponent, data: permissionRequirementAll(P.orders.returnsRead), canActivate: [permissionGuard] },
-      { path: 'returns/:returnId/status', component: ReturnStatusComponent, data: permissionRequirementAll(P.orders.returnsUpdate), canActivate: [permissionGuard] },
+      // catalog
+      { path: 'products', component: ProductListComponent, data: withCrumbs(permissionRequirementAll(P.catalog.products.read), { label: 'Products' }), canActivate: [permissionGuard] },
+      { path: 'categories', component: CategoryListComponent, data: withCrumbs(permissionRequirementAll(P.catalog.categories.read), { label: 'Categories' }), canActivate: [permissionGuard] },
+      { path: 'brands', component: BrandListComponent, data: withCrumbs(permissionRequirementAll(P.catalog.brands.read), { label: 'Brands' }), canActivate: [permissionGuard] },
+      { path: 'attributes', component: AttributeListComponent, data: withCrumbs(permissionRequirementAll(P.catalog.categories.read), { label: 'Attributes' }), canActivate: [permissionGuard] },
+      {
+        path: 'products/:productId/variants', component: VariantListComponent, data: withCrumbs(permissionRequirementAll(P.catalog.products.read),
+          { label: 'Products', link: '/products' }, { label: 'Variants' }), canActivate: [permissionGuard]
+      },
+      { path: 'media', component: MediaListComponent, data: withCrumbs(permissionRequirementAll(P.imageStorage.read), { label: 'Media' }), canActivate: [permissionGuard] },
+
+      { path: 'inventory', component: InventoryListComponent, data: withCrumbs(permissionRequirementAll(P.inventory.read), { label: 'Inventory' }), canActivate: [permissionGuard] },
+      {
+        path: 'inventory/adjust', component: InventoryAdjustmentComponent, data: withCrumbs(permissionRequirementAll(P.inventory.adjust),
+          { label: 'Inventory', link: '/inventory' }, { label: 'Adjustment' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'inventory/reservations', component: InventoryReservationComponent, data: withCrumbs(permissionRequirementAll(P.inventory.read),
+          { label: 'Inventory', link: '/inventory' }, { label: 'Reservations' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'inventory/movements', component: StockMovementsComponent, data: withCrumbs(permissionRequirementAll(P.inventory.read),
+          { label: 'Inventory', link: '/inventory' }, { label: 'Stock movements' }), canActivate: [permissionGuard]
+      },
+
+      // orders & returns
+      { path: 'orders', component: OrderListComponent, data: withCrumbs(permissionRequirementAll(P.orders.read), { label: 'Orders' }), canActivate: [permissionGuard] },
+      {
+        path: 'orders/:orderId', component: OrderDetailComponent, data: withCrumbs(permissionRequirementAll(P.orders.read),
+          { label: 'Orders', link: '/orders' }, { label: 'Order :orderId' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'orders/:orderId/status', component: OrderStatusComponent, data: withCrumbs(permissionRequirementAll(P.orders.statusUpdate),
+          { label: 'Orders', link: '/orders' }, { label: 'Order :orderId', link: '/orders/:orderId' }, { label: 'Update status' }), canActivate: [permissionGuard]
+      },
+      { path: 'returns', component: ReturnListComponent, data: withCrumbs(permissionRequirementAll(P.orders.returnsRead), { label: 'Returns' }), canActivate: [permissionGuard] },
+      {
+        path: 'returns/:returnId/status', component: ReturnStatusComponent, data: withCrumbs(permissionRequirementAll(P.orders.returnsUpdate),
+          { label: 'Returns', link: '/returns' }, { label: 'Update status' }), canActivate: [permissionGuard]
+      },
       {
         path: 'settings',
-        data: SETTINGS_ACCESS,
+        data: withCrumbs(SETTINGS_ACCESS, { label: 'Settings' }),
         canActivate: [permissionGuard],
         loadComponent: () => import('./settings/settings-home.component').then(m => m.SettingsHomeComponent),
       },
-      { path: 'settings/shipping-zones', component: ShippingZoneListComponent, data: permissionRequirementAll(P.shipping.zones.read), canActivate: [permissionGuard] },
-      { path: 'settings/coupons', component: CouponListComponent, data: permissionRequirementAll(P.promotions.coupons.read), canActivate: [permissionGuard] },
-      { path: 'settings/users', component: AdminUsersListComponent, data: permissionRequirementAll(P.users.read), canActivate: [permissionGuard] },
-      { path: 'settings/roles', component: AdminRolesListComponent, data: permissionRequirementAll(P.roles.read), canActivate: [permissionGuard] },
-      { path: 'cms/pages', component: PageListComponent, data: permissionRequirementAll(P.cms.pages.read), canActivate: [permissionGuard] },
-      { path: 'cms/banners', component: BannerListComponent, data: permissionRequirementAll(P.cms.banners.read), canActivate: [permissionGuard] },
-      { path: 'reports/sales', component: SalesMetricsComponent, data: permissionRequirementAll(P.analytics.read), canActivate: [permissionGuard] },
-      { path: 'reports/low-stock', component: LowStockIndicatorsComponent, data: permissionRequirementAll(P.inventory.read), canActivate: [permissionGuard] },
+      {
+        path: 'settings/shipping-zones', component: ShippingZoneListComponent, data: withCrumbs(permissionRequirementAll(P.shipping.zones.read),
+          { label: 'Settings', link: '/settings' }, { label: 'Shipping zones' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'settings/coupons', component: CouponListComponent, data: withCrumbs(permissionRequirementAll(P.promotions.coupons.read),
+          { label: 'Settings', link: '/settings' }, { label: 'Coupons' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'settings/users', component: AdminUsersListComponent, data: withCrumbs(permissionRequirementAll(P.users.read),
+          { label: 'Settings', link: '/settings' }, { label: 'Admin users' }), canActivate: [permissionGuard]
+      },
+      {
+        path: 'settings/roles', component: AdminRolesListComponent, data: withCrumbs(permissionRequirementAll(P.roles.read),
+          { label: 'Settings', link: '/settings' }, { label: 'Roles' }), canActivate: [permissionGuard]
+      },
+
+      { path: 'cms/pages', component: PageListComponent, data: withCrumbs(permissionRequirementAll(P.cms.pages.read), { label: 'CMS' }, { label: 'Pages' }), canActivate: [permissionGuard] },
+      { path: 'cms/banners', component: BannerListComponent, data: withCrumbs(permissionRequirementAll(P.cms.banners.read), { label: 'CMS' }, { label: 'Banners' }), canActivate: [permissionGuard] },
+
+      { path: 'reports/sales', component: SalesMetricsComponent, data: withCrumbs(permissionRequirementAll(P.analytics.read), { label: 'Reports' }, { label: 'Sales metrics' }), canActivate: [permissionGuard] },
+      { path: 'reports/low-stock', component: LowStockIndicatorsComponent, data: withCrumbs(permissionRequirementAll(P.inventory.read), { label: 'Reports' }, { label: 'Low stock' }), canActivate: [permissionGuard] },
       {
         path: 'profile',
-        data: permissionRequirementAll(P.auth.read),
+        data: withCrumbs(permissionRequirementAll(P.auth.read), { label: 'Profile' }),
         canActivate: [permissionGuard],
         loadComponent: () => import('./profile/profile.component').then(m => m.ProfileComponent),
       },

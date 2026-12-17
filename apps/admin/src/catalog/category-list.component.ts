@@ -14,6 +14,8 @@ import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { MenuItem } from 'primeng/api';
 import { NotificationService } from '../core/notifications/notification.service';
 import {
   NOTIFICATION_MESSAGES,
@@ -49,7 +51,7 @@ export interface CategoryPage {
 @Component({
   selector: 'app-category-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbModule],
   templateUrl: './category-list.component.html',
 })
 export class CategoryListComponent implements OnInit {
@@ -65,6 +67,9 @@ export class CategoryListComponent implements OnInit {
   creating = signal(false);
   updating = signal(false);
   editingCategory: Category | null = null;
+
+  items: MenuItem[] = [];
+  home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -101,6 +106,7 @@ export class CategoryListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadCategories();
+    this.items = [{ label: 'Categories' }];
   }
 
   loadCategories(): void {

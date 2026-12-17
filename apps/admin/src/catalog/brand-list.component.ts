@@ -14,6 +14,8 @@ import { ADMIN_AUTH_CONFIG, AdminAuthConfig } from '../auth/auth.config';
 import { ADMIN_PERMISSIONS } from '../core/auth/admin-permissions';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { MenuItem } from 'primeng/api';
 import { NotificationService } from '../core/notifications/notification.service';
 import {
   NOTIFICATION_MESSAGES,
@@ -47,7 +49,7 @@ export interface BrandPage {
 @Component({
   selector: 'app-brand-list',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, BreadcrumbModule],
   templateUrl: './brand-list.component.html',
 })
 export class BrandListComponent implements OnInit {
@@ -61,6 +63,9 @@ export class BrandListComponent implements OnInit {
   creating = signal(false);
   updating = signal(false);
   editingBrand: Brand | null = null;
+
+  items: MenuItem[] = [];
+  home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -94,6 +99,7 @@ export class BrandListComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBrands();
+    this.items = [{ label: 'Brands' }];
   }
 
   loadBrands(): void {

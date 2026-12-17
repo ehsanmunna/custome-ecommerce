@@ -21,11 +21,12 @@ import { PreferencesService } from '../../core/preferences/preferences.service';
 import { LayoutService } from '../layout.service';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { TopbarComponent } from '../topbar/topbar.component';
+import { PageBreadcrumbComponent } from '../breadcrumb/page-breadcrumb.component';
 
 @Component({
   selector: 'app-admin-shell',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, TranslocoPipe],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, TranslocoPipe, PageBreadcrumbComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#main-content">
@@ -61,6 +62,7 @@ import { TopbarComponent } from '../topbar/topbar.component';
       }
 
       <main id="main-content" class="layout-main" data-testid="shell-content" tabindex="-1">
+        <app-page-breadcrumb/>
         <router-outlet />
       </main>
     </div>
